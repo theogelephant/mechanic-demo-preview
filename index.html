@@ -63,17 +63,25 @@ header.site{position:sticky;top:0;z-index:90;background:rgba(19,21,24,.94);backd
 
 /* hero */
 .hero{position:relative;padding:0;overflow:hidden;background:#0B0C0E}
-.hero-bg{position:absolute;inset:0}
+.hero-bg{position:absolute;inset:-175px 0;will-change:transform}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 42%}
+html.anim .hero-bg img{animation:kenburns 16s ease-out both}
+@keyframes kenburns{from{transform:scale(1.13) translate(-1.4%,1.2%)}to{transform:scale(1.02) translate(0,0)}}
+.hero.off .hero-bg img{animation-play-state:paused}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.62) 0%,rgba(11,12,14,.34) 34%,rgba(11,12,14,.84) 74%,rgba(19,21,24,.97) 100%)}
 .hero-in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(60svh,640px);padding-top:4.2rem;padding-bottom:2.3rem}
-.hero h1{font-size:clamp(2.7rem,11.5vw,5.6rem);text-transform:uppercase;max-width:13ch}
-.hero h1 .w{display:inline-block;animation:slam .7s cubic-bezier(.2,.8,.3,1) both}
-.hero h1 .w:nth-child(2){animation-delay:.12s}
-.hero h1 .w:nth-child(3){animation-delay:.24s}
-.hero h1 .w:nth-child(4){animation-delay:.36s}
+.hero h1{font-size:clamp(2.7rem,11.5vw,5.6rem);text-transform:uppercase}
+.hero h1 .hl{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+.hero h1 .hl-in{display:inline-block;will-change:transform}
+html.anim .hero h1 .hl-in{animation:riseIn .85s cubic-bezier(.2,.75,.25,1) both}
+html.anim .hero h1 .hl2 .hl-in{animation-delay:.18s}
+@keyframes riseIn{from{transform:translateY(112%)}to{transform:translateY(0)}}
 .hero h1 .red{color:var(--red)}
-@keyframes slam{from{opacity:0;transform:translateY(46px) scale(.96)}to{opacity:1;transform:none}}
+html.anim .hero .eyebrow{animation:fadeDown .7s ease both}
+html.anim .hero p.sub{animation:fadeUp .7s ease .5s both}
+html.anim .hero-ctas{animation:fadeUp .7s ease .68s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 .hero p.sub{margin:1rem 0 1.4rem;max-width:38ch;font-size:1.05rem;color:#EDEBE4}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:.7rem}
 .btn{display:inline-block;font:700 .95rem var(--sans);padding:.92rem 1.7rem;border-radius:999px;text-decoration:none;cursor:pointer;border:1px solid var(--red);text-align:center;transition:background .2s,transform .2s;background:none;color:var(--cream)}
@@ -81,8 +89,17 @@ header.site{position:sticky;top:0;z-index:90;background:rgba(19,21,24,.94);backd
 .btn.hot{background:var(--red);color:#fff}
 .btn.hot:hover{background:var(--red-d)}
 .btn.ghost{background:rgba(19,21,24,.55);color:var(--cream);border-color:#5B6470;backdrop-filter:blur(4px)}
+.btn.sheen{position:relative;overflow:hidden}
+.btn.sheen::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-240%) skewX(-18deg);pointer-events:none}
+html.anim .btn.sheen::after{animation:sheen 4.6s ease-in-out 1.8s infinite}
+@keyframes sheen{0%{transform:translateX(-240%) skewX(-18deg)}16%{transform:translateX(330%) skewX(-18deg)}100%{transform:translateX(330%) skewX(-18deg)}}
 .trust-row{margin-top:1.15rem;display:flex;flex-wrap:wrap;gap:.5rem}
-.trust-row span{display:inline-flex;align-items:center;gap:.42rem;font:600 .78rem var(--sans);letter-spacing:.03em;color:var(--cream);border:1px solid #5B6470;background:rgba(19,21,24,.6);padding:.42rem .8rem;border-radius:999px;backdrop-filter:blur(4px)}
+html.anim .trust-row>span{animation:fadeUp .6s ease both}
+html.anim .trust-row>span:nth-child(1){animation-delay:.86s}
+html.anim .trust-row>span:nth-child(2){animation-delay:.96s}
+html.anim .trust-row>span:nth-child(3){animation-delay:1.06s}
+html.anim .trust-row>span:nth-child(4){animation-delay:1.16s}
+.trust-row>span{display:inline-flex;align-items:center;gap:.42rem;font:600 .78rem var(--sans);letter-spacing:.03em;color:var(--cream);border:1px solid #5B6470;background:rgba(19,21,24,.6);padding:.42rem .8rem;border-radius:999px;backdrop-filter:blur(4px)}
 .trust-row .stars{color:#F5B921;letter-spacing:.12em;font-size:.8rem}
 
 /* ticker */
@@ -91,12 +108,17 @@ header.site{position:sticky;top:0;z-index:90;background:rgba(19,21,24,.94);backd
 .ticker span{font:800 .82rem var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:0 1.4rem;white-space:nowrap}
 .ticker i{font-style:normal;color:#7A0E15;align-self:center}
 @keyframes tick{to{transform:translateX(-50%)}}
+.ticker.off .ticker-track{animation-play-state:paused}
 
 /* services (light band) */
 .services{background:var(--paper);color:#3C4148}
 .services h2{color:var(--ink)}
 .svc-list{display:grid;gap:.55rem;margin-top:1.2rem}
-.svc{display:flex;gap:.9rem;background:#FFF;border:1px solid #DDD7C9;border-radius:16px;padding:.6rem;align-items:stretch}
+.svc{display:flex;gap:.9rem;background:#FFF;border:1px solid #DDD7C9;border-radius:16px;padding:.6rem;align-items:stretch;position:relative;overflow:hidden}
+.svc .sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 65%);z-index:3}
+.svc.hov .sheen{opacity:1}
+html.anim .reveal.settled.svc{transition:transform .22s ease-out}
+@media(pointer:coarse){html.anim .reveal.settled.svc:active{transform:scale(.985)}}
 .svc .ph{width:100px;flex:none;border-radius:11px;overflow:hidden}
 .svc .ph img{width:100%;height:100%;object-fit:cover}
 .svc .tx{display:flex;flex-direction:column;justify-content:center;padding:.1rem .3rem .1rem 0;min-width:0}
@@ -115,9 +137,11 @@ header.site{position:sticky;top:0;z-index:90;background:rgba(19,21,24,.94);backd
 .est-box{background:var(--card);border:1px solid var(--cardline);border-radius:20px;padding:1rem}
 .est-box h3{font:700 .8rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:.9rem}
 .est-box h3 .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:.78rem;letter-spacing:0;margin-right:.5rem;vertical-align:-6px}
-.vchips{display:flex;flex-wrap:wrap;gap:.55rem}
-.vchip{font:700 .92rem var(--sans);padding:.68rem 1.15rem;border-radius:999px;border:1px solid var(--cardline);background:#191C20;color:var(--body);cursor:pointer;transition:all .18s}
+.vchips{display:flex;flex-wrap:wrap;gap:.55rem;position:relative}
+.vind{position:absolute;left:0;top:0;border-radius:999px;background:var(--red);z-index:0;opacity:0;pointer-events:none;transition:left .38s cubic-bezier(.3,.8,.3,1),top .38s cubic-bezier(.3,.8,.3,1),width .38s cubic-bezier(.3,.8,.3,1),height .38s cubic-bezier(.3,.8,.3,1),opacity .25s ease}
+.vchip{font:700 .92rem var(--sans);padding:.68rem 1.15rem;border-radius:999px;border:1px solid var(--cardline);background:#191C20;color:var(--body);cursor:pointer;transition:all .18s;position:relative;z-index:1}
 .vchip.on{background:var(--red);border-color:var(--red);color:#fff}
+.vchips.has-ind .vchip.on{background:transparent;border-color:transparent}
 .schips{display:flex;flex-wrap:wrap;gap:.55rem}
 .schip{display:inline-flex;align-items:center;gap:.5rem;font:600 .92rem var(--sans);padding:.62rem 1rem;border-radius:999px;border:1px solid var(--cardline);background:#191C20;color:var(--body);cursor:pointer;transition:all .18s}
 .schip .fp{font:700 .8rem var(--sans);color:var(--muted)}
@@ -130,11 +154,16 @@ header.site{position:sticky;top:0;z-index:90;background:rgba(19,21,24,.94);backd
 .sum{background:#191C20;border:1px solid var(--cardline);border-radius:20px;padding:1.1rem}
 .sum.swap{animation:sumIn .35s ease both}
 @keyframes sumIn{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sum.bump{animation:sumBump .45s ease}
+@keyframes sumBump{30%{transform:scale(1.018)}}
+#reqBtn.pulse-once{animation:btnPulse .5s ease}
+@keyframes btnPulse{30%{transform:scale(1.045);box-shadow:0 0 0 6px rgba(217,35,46,.25)}}
 .sum .veh{font:700 .78rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
 .sum .veh b{color:var(--cream)}
 .sum-rows{display:grid;gap:.45rem}
-.sum-row{display:flex;align-items:baseline;gap:.6rem;animation:rowIn .3s ease both}
+.sum-row{display:flex;align-items:baseline;gap:.6rem;animation:rowIn .3s ease both;transition:opacity .25s ease,transform .25s ease}
 @keyframes rowIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.sum-row.leave{animation:none;opacity:0;transform:translateX(14px)}
 .sum-row .sn{font:600 .95rem var(--sans);color:var(--cream)}
 .sum-row .sd{flex:1;border-bottom:1px dotted #454B54;transform:translateY(-4px)}
 .sum-row .sp{font:700 .95rem var(--sans);color:var(--cream)}
@@ -145,6 +174,12 @@ header.site{position:sticky;top:0;z-index:90;background:rgba(19,21,24,.94);backd
 .sum-time{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-top:.45rem}
 .sum-time .tl{font:700 .78rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .sum-time .tv{font:700 1.05rem var(--sans);color:var(--cream);white-space:nowrap}
+.sum-bar{height:5px;border-radius:99px;background:#2A2E35;margin-top:.7rem;overflow:hidden}
+.sum-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--red-d),var(--red));transition:width .6s cubic-bezier(.3,.8,.3,1)}
+.roll{display:inline-flex;align-items:baseline}
+.dg{display:inline-block;height:1em;overflow:hidden;vertical-align:baseline}
+.dg-in{display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.3,.8,.3,1);will-change:transform}
+.dg-in i{font-style:normal;height:1em;line-height:1;display:block;text-align:center}
 .sum-note{font-size:.84rem;color:var(--muted);margin-top:.9rem;line-height:1.55}
 .sum .btn{width:100%;margin-top:.95rem}
 .price-list{max-width:860px;margin:1.25rem auto 0;border-top:1px solid var(--line)}
@@ -182,7 +217,11 @@ header.site{position:sticky;top:0;z-index:90;background:rgba(19,21,24,.94);backd
 .rev-nav{display:flex;gap:.5rem;flex:none}
 .rev-nav button{width:44px;height:44px;border-radius:50%;border:1px solid #C9C2B2;background:#FFF;color:var(--ink);font-size:1.15rem;cursor:pointer;line-height:1}
 .rev-nav button:hover{border-color:var(--red);color:var(--red)}
-.rev-viewport{display:flex;gap:.8rem;margin-top:1.3rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem;scrollbar-width:none}
+.rev-viewport{display:flex;gap:.8rem;margin-top:1.3rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem;scrollbar-width:none;cursor:grab}
+.rev-viewport.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.rev-dots{display:flex;gap:.45rem;justify-content:center;margin-top:.85rem}
+.rev-dots button{width:8px;height:8px;border-radius:99px;border:0;background:#C9C2B2;cursor:pointer;padding:0;transition:width .35s ease,background .35s ease}
+.rev-dots button.on{width:26px;background:var(--red)}
 .rev-viewport::-webkit-scrollbar{display:none}
 .rev{flex:0 0 86%;scroll-snap-align:start;background:#FFF;border:1px solid #DDD7C9;border-radius:16px;padding:.9rem 1.05rem}
 .rev .stars{color:#E8A20C;letter-spacing:.22em;font-size:.95rem;margin-bottom:.55rem}
@@ -208,12 +247,16 @@ header.site{position:sticky;top:0;z-index:90;background:rgba(19,21,24,.94);backd
 .book-sec{background:linear-gradient(180deg,var(--bg),#191C20)}
 .avail{max-width:640px;margin:1.15rem auto 0;background:#14231A;border:1px solid #275C36;border-radius:14px;padding:.8rem 1.05rem;display:flex;align-items:center;gap:.65rem;font:600 .92rem var(--sans);color:#D8F3DF;line-height:1.5}
 .avail .live{width:10px;height:10px;flex:none;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(62,207,110,.5);animation:pulse 2s ease-out infinite}
+.avail .shim{background:linear-gradient(100deg,#D8F3DF 38%,#FFFFFF 50%,#D8F3DF 62%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimMove 1.7s ease .3s both}
+@keyframes shimMove{from{background-position:110% 0}to{background-position:-110% 0}}
 .book-card{background:var(--card);border:1px solid var(--cardline);border-radius:20px;padding:1.1rem;max-width:640px;margin:.95rem auto 0}
 @media(min-width:861px){.book-card{padding:1.6rem}}
 .book-card label{display:block;font:600 .82rem var(--sans);letter-spacing:.06em;color:var(--cream);margin:0 0 .35rem}
 .book-card input,.book-card textarea,.book-card select{width:100%;background:#14161A;border:1px solid var(--cardline);border-radius:12px;color:var(--cream);font:400 .98rem var(--sans);padding:.7rem .95rem;margin-bottom:.7rem}
 .book-card select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239AA1AB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.4rem}
 .book-card input::placeholder,.book-card textarea::placeholder{color:#7C838E}
+.book-card input,.book-card textarea,.book-card select{transition:border-color .25s ease,box-shadow .25s ease}
+.book-card input:focus,.book-card textarea:focus,.book-card select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(217,35,46,.22);outline:none}
 .book-card .bad{border-color:var(--red)!important}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .fgrid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem}
@@ -230,8 +273,8 @@ header.site{position:sticky;top:0;z-index:90;background:rgba(19,21,24,.94);backd
 .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;cursor:pointer;text-align:left;font:700 .99rem var(--sans);color:var(--ink);padding:.78rem 1.05rem}
 .faq-q .fx{flex:none;width:26px;height:26px;border-radius:50%;background:#FBE9EA;color:var(--red);display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;transition:transform .25s}
 .faq-item.open .faq-q .fx{transform:rotate(45deg)}
-.faq-a{display:none;padding:0 1.05rem 1rem;font-size:.93rem;line-height:1.6}
-.faq-item.open .faq-a{display:block}
+.faq-a{height:0;overflow:hidden;padding:0 1.05rem;font-size:.93rem;line-height:1.6;transition:height .38s cubic-bezier(.3,.8,.3,1)}
+.faq-item.open .faq-a{padding-bottom:1rem}
 
 /* footer */
 footer{background:#0B0C0E;border-top:1px solid var(--line);padding:1.9rem 0 7.2rem}
@@ -247,13 +290,19 @@ footer p{font-size:.9rem;max-width:52ch}
 .stickybar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:120;display:flex;justify-content:center;pointer-events:none}
 .stickybar .blob{pointer-events:auto;display:flex;gap:.55rem;background:rgba(25,28,32,.94);backdrop-filter:blur(8px);border:1px solid var(--cardline);padding:.42rem;border-radius:999px;transition:transform .35s ease;width:100%;max-width:430px}
 .stickybar.hide .blob{transform:translateY(170%)}
+html.anim .stickybar .blob{transform:translateY(170%)}
+html.anim .stickybar.show .blob{transform:none}
+html.anim .stickybar.hide .blob{transform:translateY(170%)}
 .stickybar a{flex:1;text-align:center;font:700 .92rem var(--sans);padding:.68rem .5rem;border-radius:999px;text-decoration:none;white-space:nowrap}
 .stickybar a.est-b{background:#2A2E35;color:var(--cream)}
 .stickybar a.call-b{background:var(--red);color:#fff}
 
 /* reveal: content visible by default; script opts in */
-html.anim .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+html.anim .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease var(--rd,0ms),transform .65s cubic-bezier(.2,.7,.3,1) var(--rd,0ms)}
 html.anim .reveal.in{opacity:1;transform:none}
+html.anim .reveal.settled{transition:none}
+.reveal .eyebrow::before{content:"";display:inline-block;width:0;height:2px;background:var(--red);vertical-align:middle;transition:width .7s ease .15s,margin-right .7s ease .15s}
+.reveal.in .eyebrow::before{width:34px;margin-right:.6rem}
 
 @media(min-width:861px){
   .hd nav{display:flex;gap:1.5rem;margin-left:1.2rem}
@@ -282,8 +331,12 @@ html.anim .reveal.in{opacity:1;transform:none}
   .lang-toggle button{padding:.4rem .62rem}
 }
 @media(prefers-reduced-motion:reduce){
-  .ticker-track,.pin .dot,.avail .live,.hero h1 .w,.sum-row,.schips.pulse{animation:none}
+  .ticker-track,.pin .dot,.avail .live,.hero h1 .hl-in,.hero .eyebrow,.hero p.sub,.hero-ctas,.trust-row>span,.sum-row,.schips.pulse,.hero-bg img,.btn.sheen::after,#reqBtn.pulse-once,.sum.bump,.avail .shim{animation:none}
   html{scroll-behavior:auto}
+  html.anim .reveal{transition:none}
+  .faq-a{transition:none}
+  .faq-item.open .faq-a{height:auto}
+  .dg-in,.vind,.sum-bar i,.stickybar .blob{transition:none}
 }
 </style>
 </head>
@@ -315,17 +368,17 @@ html.anim .reveal.in{opacity:1;transform:none}
 <section class="hero" id="top">
   <div class="hero-bg"><img src="img/photo-lift.jpg" alt="A silver Honda raised on a lift in a Miami workshop while a mechanic works underneath" fetchpriority="high"></div>
   <div class="wrap hero-in">
-    <p class="eyebrow" data-i18n="heroEyebrow">Flagler · Miami · Since 2009</p>
-    <h1><span class="w" data-i18n="hw1">Fixed</span> <span class="w" data-i18n="hw2">Right.</span> <span class="w red" data-i18n="hw3">Priced</span> <span class="w red" data-i18n="hw4">Fair.</span></h1>
+    <p class="eyebrow" data-i18n="heroEyebrow">Flagler · Miami · Since <span class="cu" data-cu="2009" data-from="1990">2009</span></p>
+    <h1><span class="hl"><span class="hl-in"><span class="w" data-i18n="hw1">Fixed</span> <span class="w" data-i18n="hw2">Right.</span></span></span><span class="hl hl2"><span class="hl-in"><span class="w red" data-i18n="hw3">Priced</span> <span class="w red" data-i18n="hw4">Fair.</span></span></span></h1>
     <p class="sub" data-i18n="heroSub">Family-run auto repair on Flagler. Dealer-level diagnostics, the price in writing before we start, and most jobs done the same day.</p>
     <div class="hero-ctas">
-      <a class="btn hot" href="tel:+13055550138" data-i18n="ctaCall">Call the Shop · (305) 555-0138</a>
+      <a class="btn hot sheen" href="tel:+13055550138" data-i18n="ctaCall">Call the Shop · (305) 555-0138</a>
       <a class="btn ghost" href="#estimate" data-i18n="ctaEst">Get Instant Estimate</a>
     </div>
     <div class="trust-row">
       <span><span class="stars" aria-hidden="true">★★★★★</span><span data-i18n="trustRated">Top-rated by Miami drivers</span></span>
       <span data-i18n="trustAse">ASE-Certified</span>
-      <span data-i18n="trustWarr">12-Month / 12,000-Mile Warranty</span>
+      <span data-i18n="trustWarr"><span class="cu" data-cu="12">12</span>-Month / <span class="cu" data-cu="12000" data-fmt="comma">12,000</span>-Mile Warranty</span>
       <span data-i18n="trustEs">Se Habla Español</span>
     </div>
   </div>
@@ -435,6 +488,7 @@ html.anim .reveal.in{opacity:1;transform:none}
         <div class="sum-rows" id="sumItems"></div>
         <div class="sum-total"><span class="tl" data-i18n="sumTotalL">Estimated total</span><span class="tv" id="sumTotal">—</span></div>
         <div class="sum-time"><span class="tl" data-i18n="sumTimeL">Estimated time</span><span class="tv" id="sumTime">—</span></div>
+        <div class="sum-bar" aria-hidden="true"><i id="sumBarFill"></i></div>
         <p class="sum-note" data-i18n="sumNote">Online estimate only. Exact price confirmed in writing after free courtesy check.</p>
         <button class="btn hot" id="reqBtn" type="button" data-i18n="reqBtn">Book This Estimate</button>
       </div>
@@ -477,7 +531,7 @@ html.anim .reveal.in{opacity:1;transform:none}
       <div class="why-card reveal">
         <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9232E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <h3 data-i18n="why4T">12-Month Warranty</h3>
-        <p data-i18n="why4P">Parts and labor covered for 12 months or 12,000 miles, in writing.</p>
+        <p data-i18n="why4P">Parts and labor covered for <span class="cu" data-cu="12">12</span> months or <span class="cu" data-cu="12000" data-fmt="comma">12,000</span> miles, in writing.</p>
       </div>
     </div>
     <div class="steps">
@@ -564,6 +618,7 @@ html.anim .reveal.in{opacity:1;transform:none}
         <div class="who">Rosa T. · Sweetwater</div>
       </article>
     </div>
+    <div class="rev-dots" id="revDots" aria-label="Choose a review"></div>
   </div>
 </section>
 
@@ -614,7 +669,7 @@ html.anim .reveal.in{opacity:1;transform:none}
       <h2 data-i18n="bookH">Request your visit.</h2>
       <p data-i18n="bookP">Send the request and we call you back to lock in your time. No work ever starts without your written approval.</p>
     </div>
-    <div class="avail reveal"><span class="live" aria-hidden="true"></span><span data-i18n="availT">2 bays open today · Next available: today at 2:30 PM · Most jobs done same-day</span></div>
+    <div class="avail reveal"><span class="live" aria-hidden="true"></span><span data-i18n="availT"><span class="cu" data-cu="2">2</span> bays open today · Next available: today at 2:30 PM · Most jobs done same-day</span></div>
     <div class="book-card reveal" id="bookCard">
       <form id="bookForm" novalidate>
         <div class="fgrid">
@@ -759,11 +814,59 @@ var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s
 var REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var lang='en';
 
-/* reveal: content visible by default; script opts into animation */
+/* reveal: content visible by default; script opts into animation.
+   v3: staged per-section choreography (heading first, cards stagger),
+   then .settled releases the transform so tilt/press can own it. */
 document.documentElement.classList.add('anim');
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.1});
+$$('section,footer').forEach(function(sec){
+  var rs=sec.querySelectorAll('.reveal');
+  Array.prototype.forEach.call(rs,function(el,i){el.style.setProperty('--rd',Math.min(i*80,400)+'ms')});
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){
+    var el=e.target;el.classList.add('in');io.unobserve(el);
+    setTimeout(function(){el.classList.add('settled')},1250);
+  }
+})},{threshold:0.1});
 $$('.reveal').forEach(function(el){io.observe(el)});
-setTimeout(function(){$$('.reveal').forEach(function(el){el.classList.add('in')})},2200);
+setTimeout(function(){$$('.reveal').forEach(function(el){el.classList.add('in');setTimeout(function(){el.classList.add('settled')},1250)})},2200);
+
+/* hero: pause Ken Burns when off-screen */
+var heroSec=document.querySelector('.hero'),heroBg=document.querySelector('.hero-bg');
+new IntersectionObserver(function(es){es.forEach(function(e){heroSec.classList.toggle('off',!e.isIntersecting)})},{threshold:0}).observe(heroSec);
+/* ticker: pause when off-screen */
+new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{threshold:0}).observe(document.querySelector('.ticker'));
+
+/* count-up numbers (only numbers that already exist as copy) */
+function fmtCu(v,comma){return comma?Number(v).toLocaleString('en-US'):String(v)}
+var cuSeen=(typeof WeakSet!=='undefined')?new WeakSet():null;
+function runCu(el){
+  if(cuSeen){if(cuSeen.has(el))return;cuSeen.add(el)}
+  var target=parseFloat(el.getAttribute('data-cu')),from=parseFloat(el.getAttribute('data-from')||'0');
+  var comma=el.getAttribute('data-fmt')==='comma';
+  if(REDUCE||isNaN(target)){el.textContent=fmtCu(isNaN(target)?0:target,comma);return}
+  var t0=null,dur=1150;
+  function step(ts){
+    if(!t0)t0=ts;
+    var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent=fmtCu(Math.round(from+(target-from)*e),comma);
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+var cuIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){runCu(e.target);cuIO.unobserve(e.target)}})},{threshold:0.4});
+function observeCus(){$$('.cu').forEach(function(el){cuIO.observe(el)})}
+observeCus();
+
+/* availability strip: one rolling shimmer when it first scrolls into view */
+var avTxt=document.querySelector('.avail [data-i18n]');
+if(avTxt&&!REDUCE){
+  var avIO=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){avTxt.classList.add('shim');avIO.disconnect()}
+  })},{threshold:0.4});
+  avIO.observe(avTxt);
+  avTxt.addEventListener('animationend',function(){avTxt.classList.remove('shim')});
+}
 
 /* ticker */
 var tickItems={
@@ -803,7 +906,71 @@ function fmtTime(m){
   return '≈ '+r+' min';
 }
 var svcChips=$('#svcChips'),sumItems=$('#sumItems'),sumTotal=$('#sumTotal'),
-    sumTime=$('#sumTime'),sumVehicle=$('#sumVehicle'),sumPanel=$('#sumPanel');
+    sumTime=$('#sumTime'),sumVehicle=$('#sumVehicle'),sumPanel=$('#sumPanel'),
+    sumBarFill=$('#sumBarFill'),reqBtnEl=$('#reqBtn');
+var userTouched=false,lastTotal='';
+
+/* vehicle pills: sliding indicator under the active pill */
+var vehWrap=$('#vehChips');
+var vind=document.createElement('span');
+vind.className='vind';vind.setAttribute('aria-hidden','true');
+vehWrap.insertBefore(vind,vehWrap.firstChild);
+function placeInd(){
+  var on=vehWrap.querySelector('.vchip.on');
+  if(!on){vind.style.opacity='0';return}
+  vind.style.left=on.offsetLeft+'px';
+  vind.style.top=on.offsetTop+'px';
+  vind.style.width=on.offsetWidth+'px';
+  vind.style.height=on.offsetHeight+'px';
+  vind.style.opacity='1';
+  vehWrap.classList.add('has-ind');
+}
+window.addEventListener('resize',function(){placeInd()});
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){placeInd()})}
+window.addEventListener('load',function(){placeInd()});
+
+/* rolling-digit total (split-flap family): digit columns roll to the new value.
+   Same shape -> columns update in place; new shape -> rebuild, starting each
+   column from the digit it showed before. */
+var rollPrevText='',rollPrevDigits=[];
+function rollShape(t){return t.replace(/[0-9]/g,'#')}
+function setRoll(text){
+  if(REDUCE){sumTotal.textContent=text;rollPrevText=text;rollPrevDigits=[];return}
+  if(text===rollPrevText)return;
+  sumTotal.setAttribute('aria-label',text);
+  var digits=text.replace(/[^0-9]/g,'').split('');
+  var cols=sumTotal.querySelectorAll('.dg-in');
+  if(cols.length&&rollShape(text)===rollShape(rollPrevText)&&cols.length===digits.length){
+    Array.prototype.forEach.call(cols,function(col,i){
+      col.style.transform='translateY(-'+digits[i]+'em)';
+    });
+  }else{
+    var html='',di=0;
+    for(var i=0;i<text.length;i++){
+      var ch=text.charAt(i);
+      if(ch>='0'&&ch<='9'){
+        html+='<span class="dg"><span class="dg-in" data-start="'+(rollPrevDigits[di]||'0')+'" data-to="'+ch+'">'
+          +'<i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i>'
+          +'</span></span>';
+        di++;
+      }else{
+        html+='<span>'+ch+'</span>';
+      }
+    }
+    sumTotal.innerHTML='<span class="roll" aria-hidden="true">'+html+'</span>';
+    var fresh=sumTotal.querySelectorAll('.dg-in');
+    Array.prototype.forEach.call(fresh,function(col){
+      col.style.transition='none';
+      col.style.transform='translateY(-'+col.getAttribute('data-start')+'em)';
+    });
+    void sumTotal.offsetWidth;
+    Array.prototype.forEach.call(fresh,function(col){
+      col.style.transition='';
+      col.style.transform='translateY(-'+col.getAttribute('data-to')+'em)';
+    });
+  }
+  rollPrevText=text;rollPrevDigits=digits;
+}
 
 function renderChips(){
   svcChips.innerHTML='';
@@ -814,6 +981,7 @@ function renderChips(){
     b.setAttribute('aria-pressed',selected[s.id]?'true':'false');
     b.innerHTML='<span class="ck">✓</span><span>'+svcName(s)+'</span><span class="fp">$'+itemPrice(s)+'</span>';
     b.addEventListener('click',function(){
+      userTouched=true;
       if(selected[s.id]){delete selected[s.id]}else{selected[s.id]=true}
       renderChips();renderEst(true);syncAddBtns();
     });
@@ -821,21 +989,63 @@ function renderChips(){
   });
 }
 function chosen(){return SVC.filter(function(s){return selected[s.id]})}
+
+/* breakdown rows persist per service: new rows slide in, removed rows slide out */
+var rowEls={};
+function renderRows(list){
+  var ids={};
+  list.forEach(function(s){ids[s.id]=1});
+  Object.keys(rowEls).forEach(function(id){
+    if(!ids[id]){
+      var row=rowEls[id];delete rowEls[id];
+      if(REDUCE){if(row.parentNode)row.parentNode.removeChild(row)}
+      else{
+        row.classList.add('leave');
+        setTimeout(function(){if(row.parentNode)row.parentNode.removeChild(row)},280);
+      }
+    }
+  });
+  list.forEach(function(s){
+    var row=rowEls[s.id];
+    if(!row){
+      row=document.createElement('div');
+      row.className='sum-row';
+      row.innerHTML='<span class="sn"></span><span class="sd"></span><span class="sp"></span>';
+      rowEls[s.id]=row;
+      var next=null;
+      for(var i=SVC.indexOf(s)+1;i<SVC.length;i++){if(rowEls[SVC[i].id]){next=rowEls[SVC[i].id];break}}
+      if(next&&next.parentNode===sumItems){sumItems.insertBefore(row,next)}
+      else{sumItems.appendChild(row)}
+    }
+    row.querySelector('.sn').textContent=svcName(s);
+    row.querySelector('.sp').textContent='$'+itemPrice(s);
+  });
+  var emptyEl=sumItems.querySelector('.sum-empty');
+  if(!list.length&&!emptyEl){
+    var p=document.createElement('p');
+    p.className='sum-empty';
+    p.textContent=(lang==='es'?'Toca los servicios que necesitas y el estimado se arma aquí.':'Tap the services you need and the estimate builds here.');
+    sumItems.appendChild(p);
+  }
+  if(list.length&&emptyEl){emptyEl.parentNode.removeChild(emptyEl)}
+}
 function renderEst(anim){
   var list=chosen();
   sumVehicle.textContent=vehName();
+  renderRows(list);
   if(!list.length){
-    sumItems.innerHTML='<p class="sum-empty" data-empty="1">'+(lang==='es'?'Toca los servicios que necesitas y el estimado se arma aquí.':'Tap the services you need and the estimate builds here.')+'</p>';
-    sumTotal.textContent='—';sumTime.textContent='—';
+    setRoll('—');sumTime.textContent='—';sumBarFill.style.width='0%';lastTotal='';
   }else{
-    var low=0,mins=0,html='';
-    list.forEach(function(s){
-      var p=itemPrice(s);low+=p;mins+=s.min;
-      html+='<div class="sum-row"><span class="sn">'+svcName(s)+'</span><span class="sd"></span><span class="sp">$'+p+'</span></div>';
-    });
-    sumItems.innerHTML=html;
-    sumTotal.textContent='$'+low+' – $'+Math.round(low*1.25);
+    var low=0,mins=0;
+    list.forEach(function(s){low+=itemPrice(s);mins+=s.min});
+    var t='$'+low+' – $'+Math.round(low*1.25);
+    if(anim&&userTouched&&lastTotal&&t!==lastTotal&&!REDUCE){
+      reqBtnEl.classList.remove('pulse-once');void reqBtnEl.offsetWidth;reqBtnEl.classList.add('pulse-once');
+    }
+    setRoll(t);
     sumTime.textContent=fmtTime(mins);
+    sumBarFill.style.width=Math.min(mins/180*100,100)+'%';
+    lastTotal=t;
   }
   if(anim&&!REDUCE){
     sumPanel.classList.remove('swap');void sumPanel.offsetWidth;sumPanel.classList.add('swap');
@@ -843,13 +1053,16 @@ function renderEst(anim){
 }
 $$('#vehChips .vchip').forEach(function(btn){
   btn.addEventListener('click',function(){
+    userTouched=true;
     $$('#vehChips .vchip').forEach(function(b){b.classList.remove('on')});
     btn.classList.add('on');
     curVeh=btn.getAttribute('data-veh');
     renderChips();renderEst(true);
+    requestAnimationFrame(placeInd);
   });
 });
 renderChips();renderEst(false);
+requestAnimationFrame(placeInd);
 
 /* add-to-estimate buttons on service cards */
 function syncAddBtns(){
@@ -860,12 +1073,44 @@ function syncAddBtns(){
 $$('.add-btn').forEach(function(b){
   b.addEventListener('click',function(){
     var id=b.getAttribute('data-add');
+    userTouched=true;
     selected[id]=true;
     renderChips();renderEst(true);syncAddBtns();
+    if(!REDUCE){
+      /* flying confirmation: button flips to Added, summary badge bumps */
+      b.textContent=(lang==='es'?'Añadido ✓':'Added ✓');
+      setTimeout(function(){b.textContent=(lang==='es'?(ES.addBtn||'Añadir al Estimado'):'Add to Estimate')},1150);
+      sumPanel.classList.remove('bump');void sumPanel.offsetWidth;sumPanel.classList.add('bump');
+    }
     $('#estimate').scrollIntoView({behavior:REDUCE?'auto':'smooth'});
   });
 });
 syncAddBtns();
+
+/* service cards: pointer sheen layer + subtle desktop tilt (after entrance settles) */
+$$('.svc').forEach(function(card){
+  var sh=document.createElement('span');
+  sh.className='sheen';sh.setAttribute('aria-hidden','true');
+  card.appendChild(sh);
+});
+if(!REDUCE){
+  $$('.svc').forEach(function(card){
+    card.addEventListener('pointermove',function(e){
+      if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+      if(!card.classList.contains('settled'))return;
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      card.style.setProperty('--mx',(px*100)+'%');
+      card.style.setProperty('--my',(py*100)+'%');
+      card.style.transform='perspective(750px) rotateX('+((0.5-py)*6).toFixed(2)+'deg) rotateY('+((px-0.5)*6).toFixed(2)+'deg)';
+      card.classList.add('hov');
+    });
+    card.addEventListener('pointerleave',function(){
+      card.style.transform='';
+      card.classList.remove('hov');
+    });
+  });
+}
 
 $('#reqBtn').addEventListener('click',function(){
   var list=chosen();
@@ -886,25 +1131,93 @@ $('#reqBtn').addEventListener('click',function(){
   setTimeout(function(){$('#fName').focus({preventScroll:true})},REDUCE?0:650);
 });
 
-/* reviews carousel */
-var revVp=$('#revViewport');
-function revStep(dir){
-  var card=revVp.querySelector('.rev');
-  var w=card?card.offsetWidth+13:320;
-  var target=revVp.scrollLeft+dir*w;
-  if(dir>0&&target>=revVp.scrollWidth-revVp.clientWidth-10){target=0}
-  if(dir<0&&target<0){target=revVp.scrollWidth}
-  revVp.scrollTo({left:target,behavior:REDUCE?'auto':'smooth'});
+/* reviews carousel: auto-advance, animated progress dots, swipe + drag */
+var revVp=$('#revViewport'),revCards=$$('#revViewport .rev'),revDotsEl=$('#revDots');
+var revIdx=0,revTimer=null,revPaused=false,revVisible=false;
+function revStepW(){var card=revCards[0];return card?card.offsetWidth+13:320}
+function markDots(){
+  Array.prototype.forEach.call(revDotsEl.children,function(d,i){d.classList.toggle('on',i===revIdx)});
 }
-$('#revNext').addEventListener('click',function(){revStep(1)});
-$('#revPrev').addEventListener('click',function(){revStep(-1)});
+revCards.forEach(function(_,i){
+  var d=document.createElement('button');
+  d.type='button';
+  d.setAttribute('aria-label','Review '+(i+1));
+  d.addEventListener('click',function(){goRev(i);resetRevTimer()});
+  revDotsEl.appendChild(d);
+});
+function goRev(i){
+  revIdx=((i%revCards.length)+revCards.length)%revCards.length;
+  revVp.scrollTo({left:revIdx*revStepW(),behavior:REDUCE?'auto':'smooth'});
+  markDots();
+}
+markDots();
+function startRevTimer(){
+  stopRevTimer();
+  if(!REDUCE)revTimer=setInterval(function(){if(!revPaused&&revVisible)goRev(revIdx+1)},5000);
+}
+function stopRevTimer(){if(revTimer){clearInterval(revTimer);revTimer=null}}
+function resetRevTimer(){startRevTimer()}
+new IntersectionObserver(function(es){es.forEach(function(e){
+  revVisible=e.isIntersecting;
+  if(revVisible){startRevTimer()}else{stopRevTimer()}
+})},{threshold:0.25}).observe(revVp);
+revVp.addEventListener('scroll',function(){
+  var i=Math.round(revVp.scrollLeft/revStepW());
+  i=Math.max(0,Math.min(revCards.length-1,i));
+  if(i!==revIdx){revIdx=i;markDots()}
+},{passive:true});
+['pointerenter','touchstart'].forEach(function(ev){
+  revVp.addEventListener(ev,function(){revPaused=true},{passive:true});
+});
+revVp.addEventListener('pointerleave',function(){revPaused=false});
+$('#revNext').addEventListener('click',function(){goRev(revIdx+1);resetRevTimer()});
+$('#revPrev').addEventListener('click',function(){goRev(revIdx-1);resetRevTimer()});
+/* mouse drag to scroll (touch uses native swipe) */
+(function(){
+  var down=false,startX=0,startL=0;
+  revVp.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse')return;
+    down=true;startX=e.clientX;startL=revVp.scrollLeft;
+    revVp.classList.add('dragging');
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!down)return;
+    revVp.scrollLeft=startL-(e.clientX-startX);
+  });
+  window.addEventListener('pointerup',function(){
+    if(!down)return;
+    down=false;revVp.classList.remove('dragging');
+    goRev(Math.round(revVp.scrollLeft/revStepW()));
+  });
+})();
 
-/* faq accordion */
+/* faq accordion: smooth height animation (display toggle under reduced motion) */
 $$('.faq-item').forEach(function(item){
-  var q=item.querySelector('.faq-q');
+  var q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
   q.addEventListener('click',function(){
-    var open=item.classList.toggle('open');
-    q.setAttribute('aria-expanded',open?'true':'false');
+    var isOpen=item.classList.contains('open');
+    if(isOpen){
+      item.classList.remove('open');
+      q.setAttribute('aria-expanded','false');
+      if(!REDUCE){
+        a.style.height=a.offsetHeight+'px';
+        void a.offsetHeight;
+        a.style.height='0px';
+      }
+    }else{
+      item.classList.add('open');
+      q.setAttribute('aria-expanded','true');
+      if(!REDUCE){
+        a.style.height=a.scrollHeight+'px';
+        var onEnd=function(e){
+          if(e.propertyName==='height'&&item.classList.contains('open')){
+            a.style.height='auto';
+            a.removeEventListener('transitionend',onEnd);
+          }
+        };
+        a.addEventListener('transitionend',onEnd);
+      }
+    }
   });
 });
 
@@ -922,25 +1235,44 @@ $('#bookForm').addEventListener('submit',function(e){
   $('#bookCard').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'});
 });
 
-/* sticky bar: hide while scrolling down, return on scroll up */
-var bar=$('#stickybar'),lastY=0;
-window.addEventListener('scroll',function(){
+/* sticky bar + hero parallax, one rAF-throttled scroll handler.
+   Bar: hidden over the hero, slides up once past it, hides on scroll-down,
+   returns on scroll-up, and stays out of the way while the form is on screen. */
+var bar=$('#stickybar'),lastY=0,nearForm=false,scrollTick=false;
+function onScroll(){
+  scrollTick=false;
   var y=window.scrollY;
-  if(y>140&&y>lastY+4){bar.classList.add('hide')}
-  else if(y<lastY-4||y<140){bar.classList.remove('hide')}
+  if(!REDUCE&&y<heroSec.offsetHeight+80){
+    heroBg.style.transform='translate3d(0,'+Math.round(y*0.22)+'px,0)';
+  }
+  if(REDUCE){
+    bar.classList.add('show');bar.classList.remove('hide');
+  }else{
+    var past=y>window.innerHeight*0.62;
+    if(nearForm||!past){bar.classList.remove('show')}
+    else if(y>lastY+4){bar.classList.remove('show')}
+    else if(y<lastY-4){bar.classList.add('show')}
+  }
   lastY=y;
+}
+window.addEventListener('scroll',function(){
+  if(!scrollTick){scrollTick=true;requestAnimationFrame(onScroll)}
 },{passive:true});
+new IntersectionObserver(function(es){es.forEach(function(e){
+  nearForm=e.isIntersecting;onScroll();
+})},{rootMargin:'0px 0px -8% 0px'}).observe($('#book'));
+onScroll();
 
 /* language */
 var ES={
 banner:'Diseño de muestra por Seba Sites',
 logoSub:'Auto Repair',logoSub2:'Auto Repair',
 navServices:'Servicios',navEstimate:'Estimado',navReviews:'Reseñas',navVisit:'Visítanos',
-heroEyebrow:'Flagler · Miami · Desde 2009',
+heroEyebrow:'Flagler · Miami · Desde <span class="cu" data-cu="2009" data-from="1990">2009</span>',
 hw1:'Bien',hw2:'Arreglado.',hw3:'Precio',hw4:'Justo.',
 heroSub:'Taller familiar en Flagler. Diagnóstico de nivel concesionario, el precio por escrito antes de empezar, y casi todo listo el mismo día.',
 ctaCall:'Llamar al Taller · (305) 555-0138',ctaEst:'Estimado al Instante',
-trustRated:'Muy bien valorado por conductores de Miami',trustAse:'Certificados ASE',trustWarr:'Garantía de 12 Meses / 12,000 Millas',trustEs:'Se Habla Español',
+trustRated:'Muy bien valorado por conductores de Miami',trustAse:'Certificados ASE',trustWarr:'Garantía de <span class="cu" data-cu="12">12</span> Meses / <span class="cu" data-cu="12000" data-fmt="comma">12,000</span> Millas',trustEs:'Se Habla Español',
 svcEyebrow:'Servicios',svcH:'Lo que arreglamos, y desde cuánto empieza.',
 svcOilT:'Aceite y Filtro',svcOilP:'Aceite full sintético y filtro, fluidos al nivel y revisión de cortesía de 21 puntos.',
 svcBrakeT:'Frenos',svcBrakeP:'Pastillas, discos y revisión completa de frenos. Te mostramos las piezas viejas, siempre.',
@@ -962,7 +1294,7 @@ whyEyebrow:'Por Qué Vega',whyH:'Sin sorpresas. Ese es todo el punto.',
 why1T:'Precio por escrito',why1P:'Apruebas el precio exacto antes de empezar. El número no cambia al recoger.',
 why2T:'El mismo día en casi todo',why2P:'Entra en la mañana y sale en la tarde, en el trabajo que la mayoría de los carros necesitan.',
 why3T:'Técnicos Certificados ASE',why3P:'Mecánicos certificados ASE, con escáneres de nivel concesionario en cada bahía.',
-why4T:'Garantía de 12 meses',why4P:'Piezas y mano de obra cubiertas por 12 meses o 12,000 millas, por escrito.',
+why4T:'Garantía de 12 meses',why4P:'Piezas y mano de obra cubiertas por <span class="cu" data-cu="12">12</span> meses o <span class="cu" data-cu="12000" data-fmt="comma">12,000</span> millas, por escrito.',
 step1T:'Llama o pide en línea',step1P:'Cuéntanos qué está haciendo el carro y te damos tu hora para venir.',
 step2T:'Revisión de Cortesía Gratis + Precio por Escrito',step2P:'Lo revisamos gratis primero. Recibes el precio por escrito antes de que empiece cualquier trabajo.',
 step3T:'Aprueba y Maneja',step3P:'Pagas el precio que aprobaste, con la garantía en la guantera.',
@@ -981,7 +1313,7 @@ visitP:'En Flagler cerca de la 48 Ave. Parqueo gratis detrás del taller, y la g
 ctaCall2:'Llamar al Taller',ctaDir:'Cómo Llegar',
 bookEyebrow:'Reserva tu Visita',bookH:'Solicita tu visita.',
 bookP:'Envía la solicitud y te llamamos para confirmar tu hora. Ningún trabajo empieza sin tu aprobación por escrito.',
-availT:'2 bahías libres hoy · Próximo espacio: hoy a las 2:30 PM · Casi todo listo el mismo día',
+availT:'<span class="cu" data-cu="2">2</span> bahías libres hoy · Próximo espacio: hoy a las 2:30 PM · Casi todo listo el mismo día',
 fNameL:'Tu nombre',fNamePh:'Tu nombre',fPhoneL:'Teléfono',fPhonePh:'(305) 555-0000',
 fYearL:'Año',fMakeL:'Marca',fModelL:'Modelo',fModelPh:'Camry',
 fSvcL:'Servicio que necesitas',fDayL:'Día preferido',fTimeL:'Hora preferida',
@@ -1024,6 +1356,8 @@ function setLang(l){
   renderTicker();
   renderChips();
   renderEst(false);
+  requestAnimationFrame(placeInd);
+  observeCus();
 }
 $('#btn-en').addEventListener('click',function(){setLang('en')});
 $('#btn-es').addEventListener('click',function(){setLang('es')});
