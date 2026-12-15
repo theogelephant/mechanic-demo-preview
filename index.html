@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vega Auto Repair — Auto Repair in Miami | Flagler</title>
+<meta name="description" content="Vega Auto Repair is a fictional family-run Miami auto shop on Flagler: oil, brakes, diagnostics, AC, tires and transmission, with the price in writing before work starts. Sample design by Seba Sites.">
+<link rel="canonical" href="https://theogelephant.github.io/mechanic-demo-preview/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vega Auto Repair — Miami">
+<meta property="og:description" content="Fixed right. Priced fair. Dealer-level diagnostics, honest prices in writing, most jobs done the same day.">
+<meta property="og:url" content="https://theogelephant.github.io/mechanic-demo-preview/">
+<meta property="og:image" content="https://theogelephant.github.io/mechanic-demo-preview/img/hero.jpg">
+<meta name="theme-color" content="#131518">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131518'/%3E%3Cpath d='M16 6l8.7 5v10L16 26l-8.7-5V11z' fill='none' stroke='%23D9232E' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23FAF7F0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Vega Auto Repair","priceRange":"$$","telephone":"+1-305-555-0138","address":{"@type":"PostalAddress","streetAddress":"4810 W Flagler Street","addressLocality":"Miami","addressRegion":"FL","postalCode":"33126","addressCountry":"US"},"openingHours":["Mo-Fr 07:30-18:00","Sa 08:00-16:00"],"url":"https://theogelephant.github.io/mechanic-demo-preview/"}
+</script>
+<style>
+:root{
+  --bg:#131518; --alt:#1B1E23; --card:#22262C; --cardline:#33383F;
+  --paper:#F4F1EA; --paper2:#EAE6DB; --ink:#17191C;
+  --cream:#FAF7F0; --body:#C9CDD3; --muted:#9AA1AB;
+  --steel:#5B6470; --line:#33383F;
+  --red:#D9232E; --red-d:#B21B25;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--cream);line-height:1.04;letter-spacing:.01em}
+h2{font-size:clamp(1.9rem,6vw,2.9rem)}
+.eyebrow{font:700 .74rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:.7rem}
+section{padding:2.4rem 0}
+section[id]{scroll-margin-top:74px}
+@media(min-width:861px){section{padding:4.2rem 0}}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+
+/* sample banner */
+.sample-banner{background:var(--red);color:#FFF;text-align:center;font:600 .8rem var(--sans);letter-spacing:.05em;padding:.55rem 1rem}
+
+/* header */
+header.site{position:sticky;top:0;z-index:90;background:rgba(19,21,24,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:.9rem;padding-top:.65rem;padding-bottom:.65rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex:none}
+.logo .nut{width:34px;height:34px;flex:none}
+.logo .lt b{display:block;font-family:var(--serif);font-weight:400;font-size:1.28rem;letter-spacing:.06em;color:var(--cream);line-height:1}
+.logo .lt span{display:block;font:600 .6rem var(--sans);letter-spacing:.3em;color:var(--red);text-transform:uppercase;margin-top:.18rem}
+.hd nav{display:none}
+.hd .sp{flex:1}
+.lang-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang-toggle button{background:transparent;border:0;color:var(--body);font:600 .78rem var(--sans);padding:.42rem .8rem;cursor:pointer}
+.lang-toggle button.on{background:var(--red);color:#fff}
+.hd-call{display:none;background:var(--red);color:#fff;font:700 .85rem var(--sans);padding:.6rem 1.15rem;border-radius:999px;text-decoration:none;flex:none}
+.hd-call:hover{background:var(--red-d)}
+
+/* hero */
+.hero{position:relative;padding:0;overflow:hidden;background:#0B0C0E}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.45) 0%,rgba(11,12,14,.22) 34%,rgba(11,12,14,.8) 74%,rgba(19,21,24,.97) 100%)}
+.hero-in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(72svh,700px);padding-top:5rem;padding-bottom:3.2rem}
+.hero h1{font-size:clamp(2.7rem,11.5vw,5.6rem);text-transform:uppercase;max-width:13ch}
+.hero h1 .w{display:inline-block;animation:slam .7s cubic-bezier(.2,.8,.3,1) both}
+.hero h1 .w:nth-child(2){animation-delay:.12s}
+.hero h1 .w:nth-child(3){animation-delay:.24s}
+.hero h1 .w:nth-child(4){animation-delay:.36s}
+.hero h1 .red{color:var(--red)}
+@keyframes slam{from{opacity:0;transform:translateY(46px) scale(.96)}to{opacity:1;transform:none}}
+.hero p.sub{margin:1.1rem 0 1.5rem;max-width:36ch;font-size:1.06rem;color:#EDEBE4}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;font:700 .95rem var(--sans);padding:.92rem 1.7rem;border-radius:999px;text-decoration:none;cursor:pointer;border:1px solid var(--red);text-align:center;transition:background .2s,transform .2s;background:none;color:var(--cream)}
+.btn:hover{transform:translateY(-1px)}
+.btn.hot{background:var(--red);color:#fff}
+.btn.hot:hover{background:var(--red-d)}
+.btn.ghost{background:rgba(19,21,24,.55);color:var(--cream);border-color:#5B6470;backdrop-filter:blur(4px)}
+.hero-meta{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.hero-meta span{font:600 .78rem var(--sans);letter-spacing:.04em;color:var(--cream);border:1px solid #5B6470;background:rgba(19,21,24,.55);padding:.4rem .8rem;border-radius:999px;backdrop-filter:blur(4px)}
+
+/* ticker */
+.ticker{background:var(--red);color:#FFF;overflow:hidden;padding:.55rem 0;border-block:3px solid #8F141D}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
+.ticker span{font:800 .82rem var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:0 1.4rem;white-space:nowrap}
+.ticker i{font-style:normal;color:#7A0E15;align-self:center}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* services (light band) */
+.services{background:var(--paper);color:#3C4148}
+.services h2{color:var(--ink)}
+.services .eyebrow{color:var(--red)}
+.svc-list{display:grid;gap:.65rem;margin-top:1.4rem}
+.svc{display:flex;gap:.9rem;background:#FFF;border:1px solid #DDD7C9;border-radius:16px;padding:.6rem;align-items:stretch}
+.svc .ph{width:100px;flex:none;border-radius:11px;overflow:hidden}
+.svc .ph img{width:100%;height:100%;object-fit:cover}
+.svc .tx{display:flex;flex-direction:column;justify-content:center;padding:.1rem .3rem .1rem 0;min-width:0}
+.svc h3{font:700 1.04rem var(--sans);color:var(--ink);line-height:1.25}
+.svc p{font-size:.88rem;line-height:1.45;margin:.2rem 0 .4rem}
+.svc .from{margin-top:auto;font:800 .92rem var(--sans);color:var(--red)}
+.svc .from small{font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--steel);margin-right:.35rem}
+
+/* estimate builder */
+.estimate{background:radial-gradient(1100px 480px at 50% -60px,#262B33 0%,var(--bg) 62%)}
+.est-head{text-align:center;max-width:560px;margin:0 auto 1.25rem}
+.est-head p{margin-top:.6rem}
+.est-grid{display:grid;gap:1.2rem;max-width:860px;margin:0 auto}
+.est-box{background:var(--card);border:1px solid var(--cardline);border-radius:20px;padding:1.1rem}
+.est-box h3{font:700 .8rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:.9rem}
+.est-box h3 .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:.78rem;letter-spacing:0;margin-right:.5rem;vertical-align:-6px}
+.vchips{display:flex;flex-wrap:wrap;gap:.55rem}
+.vchip{font:700 .92rem var(--sans);padding:.68rem 1.15rem;border-radius:999px;border:1px solid var(--cardline);background:#191C20;color:var(--body);cursor:pointer;transition:all .18s}
+.vchip.on{background:var(--red);border-color:var(--red);color:#fff}
+.schips{display:flex;flex-wrap:wrap;gap:.55rem}
+.schip{display:inline-flex;align-items:center;gap:.5rem;font:600 .92rem var(--sans);padding:.62rem 1rem;border-radius:999px;border:1px solid var(--cardline);background:#191C20;color:var(--body);cursor:pointer;transition:all .18s}
+.schip .fp{font:700 .8rem var(--sans);color:var(--muted)}
+.schip .ck{width:16px;height:16px;flex:none;border-radius:50%;border:1.5px solid #5B6470;display:inline-flex;align-items:center;justify-content:center;font-size:.62rem;color:transparent;transition:all .18s}
+.schip.on{border-color:var(--red);color:var(--cream);background:#2A2126}
+.schip.on .ck{background:var(--red);border-color:var(--red);color:#fff}
+.schip.on .fp{color:#F0A3A8}
+.schips.pulse{animation:pulseRing .5s ease 2}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(217,35,46,0)}35%{box-shadow:0 0 0 3px rgba(217,35,46,.55)}100%{box-shadow:0 0 0 0 rgba(217,35,46,0)}}
+.sum{background:#191C20;border:1px solid var(--cardline);border-radius:20px;padding:1.1rem}
+.sum.swap{animation:sumIn .35s ease both}
+@keyframes sumIn{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sum .veh{font:700 .78rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+.sum .veh b{color:var(--cream)}
+.sum-rows{display:grid;gap:.45rem}
+.sum-row{display:flex;align-items:baseline;gap:.6rem;animation:rowIn .3s ease both}
+@keyframes rowIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.sum-row .sn{font:600 .95rem var(--sans);color:var(--cream)}
+.sum-row .sd{flex:1;border-bottom:1px dotted #454B54;transform:translateY(-4px)}
+.sum-row .sp{font:700 .95rem var(--sans);color:var(--cream)}
+.sum-empty{font-size:.95rem;color:var(--muted)}
+.sum-total{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid var(--cardline);margin-top:1rem;padding-top:1rem}
+.sum-total .tl{font:700 .78rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sum-total .tv{font-family:var(--serif);font-size:1.9rem;color:var(--cream);line-height:1;white-space:nowrap}
+.sum-time{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-top:.45rem}
+.sum-time .tl{font:700 .78rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sum-time .tv{font:700 1.05rem var(--sans);color:var(--cream);white-space:nowrap}
+.sum-note{font-size:.84rem;color:var(--muted);margin-top:.9rem;line-height:1.55}
+.sum .btn{width:100%;margin-top:.95rem}
+.price-list{max-width:860px;margin:1.25rem auto 0;border-top:1px solid var(--line)}
+.price-list h4{font:700 .78rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:1.15rem 0 .25rem}
+.prow{display:flex;align-items:baseline;gap:.6rem;padding:.3rem 0}
+.prow .pn{font:600 .98rem var(--sans);color:var(--cream)}
+.prow .pd{flex:1;border-bottom:1px dotted #454B54;transform:translateY(-4px)}
+.prow .pp{font:700 .98rem var(--sans);color:var(--red)}
+
+/* why + steps (light band) */
+.why{background:var(--paper);color:#3C4148}
+.why h2{color:var(--ink)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.4rem}
+.why-card{background:#FFF;border:1px solid #DDD7C9;border-radius:16px;padding:.95rem 1rem}
+.why-card .ic{width:38px;height:38px;border-radius:11px;background:#FBE9EA;display:flex;align-items:center;justify-content:center;margin-bottom:.6rem}
+.why-card h3{font:700 1rem var(--sans);color:var(--ink);line-height:1.3;margin-bottom:.3rem}
+.why-card p{font-size:.88rem;line-height:1.55}
+.steps{display:grid;gap:.7rem;margin-top:1.2rem}
+.step{display:flex;gap:1rem;background:var(--paper2);border:1px solid #DDD7C9;border-radius:16px;padding:.9rem 1.05rem;align-items:flex-start}
+.step .num{font-family:var(--serif);font-size:1.9rem;color:var(--red);line-height:1;flex:none;width:34px}
+.step h3{font:700 1.02rem var(--sans);color:var(--ink);margin-bottom:.2rem}
+.step p{font-size:.9rem;line-height:1.55}
+
+/* reviews */
+.reviews{background:var(--paper2);color:#3C4148}
+.reviews h2{color:var(--ink)}
+.rev-grid{display:grid;gap:.8rem;margin-top:1.4rem}
+.rev{background:#FFF;border:1px solid #DDD7C9;border-radius:16px;padding:1.05rem 1.15rem}
+.rev .stars{color:var(--red);letter-spacing:.25em;font-size:.92rem;margin-bottom:.55rem}
+.rev p{color:var(--ink);font-size:1rem;line-height:1.6}
+.rev .who{margin-top:.7rem;font:600 .8rem var(--sans);color:var(--steel);letter-spacing:.05em;text-transform:uppercase}
+
+/* visit */
+.visit-grid{display:grid;gap:1.3rem;margin-top:1.45rem}
+.map-panel{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#191C20;min-height:228px}
+.map-panel svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:56%;top:62%;transform:translate(-50%,-100%);text-align:center}
+.pin .dot{width:20px;height:20px;margin:0 auto;border-radius:50%;background:var(--red);border:3px solid var(--cream);box-shadow:0 0 0 0 rgba(217,35,46,.55);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{to{box-shadow:0 0 0 20px rgba(217,35,46,0)}}
+.pin .lbl{margin-top:.45rem;display:inline-block;background:var(--cream);color:var(--ink);font:800 .72rem var(--sans);letter-spacing:.08em;padding:.32rem .6rem;border-radius:8px;white-space:nowrap}
+.visit-info h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--cream);margin-bottom:.5rem}
+.visit-info .addr{font-size:1.05rem;color:var(--cream)}
+.hours{margin:1.1rem 0;border-top:1px solid var(--line)}
+.hours .hrow{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.hours .hrow b{color:var(--cream);font-weight:600}
+.visit-ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+
+/* booking form */
+.book-sec{background:linear-gradient(180deg,var(--bg),#191C20)}
+.book-card{background:var(--card);border:1px solid var(--cardline);border-radius:20px;padding:1.3rem;max-width:640px;margin:1.15rem auto 0}
+@media(min-width:861px){.book-card{padding:1.6rem}}
+.book-card label{display:block;font:600 .82rem var(--sans);letter-spacing:.06em;color:var(--cream);margin:0 0 .35rem}
+.book-card input,.book-card textarea{width:100%;background:#14161A;border:1px solid var(--cardline);border-radius:12px;color:var(--cream);font:400 .98rem var(--sans);padding:.75rem .95rem;margin-bottom:.85rem}
+.book-card input::placeholder,.book-card textarea::placeholder{color:#7C838E}
+.book-done{display:none;text-align:center;padding:1rem .4rem}
+.book-done .big{font-family:var(--serif);font-size:1.6rem;color:var(--cream);margin-bottom:.5rem}
+.book-card.sent form{display:none}
+.book-card.sent .book-done{display:block}
+
+/* footer */
+footer{background:#0B0C0E;border-top:1px solid var(--line);padding:2.25rem 0 7.2rem}
+.ft{display:grid;gap:1.6rem}
+.ft .logo .lt b{font-size:1.15rem}
+footer p{font-size:.9rem;max-width:52ch}
+.pol{font-size:.84rem;color:var(--muted)}
+.pol a{color:var(--body);text-decoration:none;border-bottom:1px dotted #454B54}
+.credit{font-size:.86rem;color:var(--muted)}
+.credit a{color:var(--red);text-decoration:none;font-weight:600}
+
+/* sticky bar */
+.stickybar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:120;display:flex;justify-content:center;pointer-events:none}
+.stickybar .blob{pointer-events:auto;display:flex;gap:.55rem;background:rgba(25,28,32,.94);backdrop-filter:blur(8px);border:1px solid var(--cardline);padding:.42rem;border-radius:999px;transition:transform .35s ease;width:100%;max-width:430px}
+.stickybar.hide .blob{transform:translateY(170%)}
+.stickybar a{flex:1;text-align:center;font:700 .92rem var(--sans);padding:.68rem .5rem;border-radius:999px;text-decoration:none;white-space:nowrap}
+.stickybar a.est-b{background:#2A2E35;color:var(--cream)}
+.stickybar a.call-b{background:var(--red);color:#fff}
+
+/* reveal: content visible by default; script opts in */
+html.anim .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+html.anim .reveal.in{opacity:1;transform:none}
+
+@media(min-width:861px){
+  .hd nav{display:flex;gap:1.6rem;margin-left:1.4rem}
+  .hd nav a{font:600 .88rem var(--sans);color:var(--body);text-decoration:none}
+  .hd nav a:hover{color:var(--red)}
+  .hd-call{display:inline-block}
+  .hero-in{min-height:640px;padding-bottom:5.5rem}
+  .svc-list{grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .svc{flex-direction:column;padding:0;overflow:hidden;gap:0}
+  .svc .ph{width:100%;aspect-ratio:16/10;border-radius:0}
+  .svc .tx{padding:1.05rem 1.15rem 1.2rem}
+  .est-grid{grid-template-columns:1.25fr 1fr;align-items:start;max-width:1020px}
+  .sum{position:sticky;top:92px}
+  .why-grid{grid-template-columns:repeat(4,1fr);gap:1.1rem}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .rev-grid{grid-template-columns:repeat(3,1fr)}
+  .map-panel{min-height:300px}
+  .visit-grid{grid-template-columns:1.15fr 1fr;align-items:stretch}
+  .stickybar{display:none}
+  footer{padding-bottom:2.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .ticker-track,.pin .dot,.hero h1 .w,.sum-row,.schips.pulse{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="sample-banner" data-i18n="banner">Sample design by Seba Sites</div>
+
+<header class="site">
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="Vega Auto Repair">
+      <svg class="nut" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#22262C"/><path d="M16 6l8.7 5v10L16 26l-8.7-5V11z" fill="none" stroke="#D9232E" stroke-width="2.6"/><circle cx="16" cy="16" r="3.6" fill="#FAF7F0"/></svg>
+      <span class="lt"><b>VEGA</b><span data-i18n="logoSub">Auto Repair</span></span>
+    </a>
+    <nav>
+      <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#estimate" data-i18n="navEstimate">Estimate</a>
+      <a href="#why" data-i18n="navWhy">Why Us</a>
+      <a href="#visit" data-i18n="navVisit">Visit</a>
+    </nav>
+    <div class="sp"></div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button id="btn-en" class="on" type="button">EN</button>
+      <button id="btn-es" type="button">ES</button>
+    </div>
+    <a class="hd-call" href="tel:+13055550138" data-i18n="callNow">Call the Shop</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="img/hero.jpg" alt="A car on a lift inside the Vega Auto Repair workshop" fetchpriority="high"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow" data-i18n="heroEyebrow">Flagler · Miami · Since 2009</p>
+    <h1><span class="w" data-i18n="hw1">Fixed</span> <span class="w" data-i18n="hw2">Right.</span> <span class="w red" data-i18n="hw3">Priced</span> <span class="w red" data-i18n="hw4">Fair.</span></h1>
+    <p class="sub" data-i18n="heroSub">Family-run auto repair on Flagler. Dealer-level diagnostics, the price in writing before we start, and most jobs done the same day.</p>
+    <div class="hero-ctas">
+      <a class="btn hot" href="#estimate" data-i18n="ctaEst">Build an Estimate</a>
+      <a class="btn ghost" href="tel:+13055550138" data-i18n="ctaCall">Call (305) 555-0138</a>
+    </div>
+    <div class="hero-meta">
+      <span data-i18n="metaSame">Same-day on most jobs</span>
+      <span data-i18n="metaAse">ASE-certified techs</span>
+      <span data-i18n="metaEs">Se habla español</span>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="svcEyebrow">Services</p>
+      <h2 data-i18n="svcH">What we fix, and what it starts at.</h2>
+    </div>
+    <div class="svc-list">
+      <article class="svc reveal">
+        <div class="ph"><img src="img/svc-oil.jpg" alt="Fresh oil being poured into an engine" loading="lazy"></div>
+        <div class="tx">
+          <h3 data-i18n="svcOilT">Oil Service</h3>
+          <p data-i18n="svcOilP">Full-synthetic oil and filter, fluids topped off, and a 21-point courtesy check.</p>
+          <span class="from"><small data-i18n="fromW">From</small>$49</span>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="ph"><img src="img/svc-brakes.jpg" alt="A mechanic servicing a brake disc and caliper" loading="lazy"></div>
+        <div class="tx">
+          <h3 data-i18n="svcBrakeT">Brake Service</h3>
+          <p data-i18n="svcBrakeP">Pads, rotors and a full brake inspection. We show you the old parts, every time.</p>
+          <span class="from"><small data-i18n="fromW">From</small>$129</span>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="ph"><img src="img/svc-diag.jpg" alt="A diagnostic scanner plugged into a car" loading="lazy"></div>
+        <div class="tx">
+          <h3 data-i18n="svcDiagT">Diagnostics</h3>
+          <p data-i18n="svcDiagP">Check-engine light on? Dealer-level scan and the diagnosis in writing.</p>
+          <span class="from"><small data-i18n="fromW">From</small>$89</span>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="ph"><img src="img/svc-ac.jpg" alt="A mechanic working under the hood of a car" loading="lazy"></div>
+        <div class="tx">
+          <h3 data-i18n="svcAcT">AC Service</h3>
+          <p data-i18n="svcAcP">Recharge, leak test and compressor repair. Cold air is not optional in Miami.</p>
+          <span class="from"><small data-i18n="fromW">From</small>$99</span>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="ph"><img src="img/svc-tires.jpg" alt="A mechanic rolling a tire through the workshop" loading="lazy"></div>
+        <div class="tx">
+          <h3 data-i18n="svcTireT">Tires &amp; Alignment</h3>
+          <p data-i18n="svcTireP">Rotation, balancing and laser alignment, for even wear and a straight wheel.</p>
+          <span class="from"><small data-i18n="fromW">From</small>$119</span>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="ph"><img src="img/svc-trans.jpg" alt="A mechanic working under a car on a lift" loading="lazy"></div>
+        <div class="tx">
+          <h3 data-i18n="svcTransT">Transmission Service</h3>
+          <p data-i18n="svcTransP">Fluid service, shift diagnostics and repair on most makes and models.</p>
+          <span class="from"><small data-i18n="fromW">From</small>$179</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="estimate" id="estimate">
+  <div class="wrap">
+    <div class="est-head reveal">
+      <p class="eyebrow" data-i18n="estEyebrow">Instant Estimate</p>
+      <h2 data-i18n="estH">Build your estimate in ten seconds.</h2>
+      <p data-i18n="estP">Pick your vehicle, tap what it needs, and see the range and the time before you ever pick up the phone.</p>
+    </div>
+    <div class="est-grid">
+      <div>
+        <div class="est-box reveal" style="margin-bottom:1.2rem">
+          <h3><span class="n">1</span><span data-i18n="estStep1">Your vehicle</span></h3>
+          <div class="vchips" id="vehChips">
+            <button class="vchip on" type="button" data-veh="sedan" data-i18n="vehSedan">Sedan &amp; Coupe</button>
+            <button class="vchip" type="button" data-veh="suv" data-i18n="vehSuv">SUV &amp; Truck</button>
+            <button class="vchip" type="button" data-veh="euro" data-i18n="vehEuro">European</button>
+          </div>
+        </div>
+        <div class="est-box reveal">
+          <h3><span class="n">2</span><span data-i18n="estStep2">What it needs</span></h3>
+          <div class="schips" id="svcChips"></div>
+        </div>
+      </div>
+      <div class="sum reveal" id="sumPanel">
+        <p class="veh"><span data-i18n="sumVehL">Vehicle</span>: <b id="sumVehicle">Sedan &amp; Coupe</b></p>
+        <div class="sum-rows" id="sumItems"></div>
+        <div class="sum-total"><span class="tl" data-i18n="sumTotalL">Estimated total</span><span class="tv" id="sumTotal">—</span></div>
+        <div class="sum-time"><span class="tl" data-i18n="sumTimeL">Estimated time</span><span class="tv" id="sumTime">—</span></div>
+        <p class="sum-note" data-i18n="sumNote">This is an online estimate. We confirm the exact price in writing after the free courtesy check, before any work starts.</p>
+        <button class="btn hot" id="reqBtn" type="button" data-i18n="reqBtn">Request This Visit</button>
+      </div>
+    </div>
+    <div class="price-list reveal">
+      <h4 data-i18n="plH">All services, starting prices</h4>
+      <div class="prow"><span class="pn" data-i18n="svcOilT">Oil Service</span><span class="pd"></span><span class="pp">$49</span></div>
+      <div class="prow"><span class="pn" data-i18n="svcBrakeT">Brake Service</span><span class="pd"></span><span class="pp">$129</span></div>
+      <div class="prow"><span class="pn" data-i18n="svcDiagT">Diagnostics</span><span class="pd"></span><span class="pp">$89</span></div>
+      <div class="prow"><span class="pn" data-i18n="svcAcT">AC Service</span><span class="pd"></span><span class="pp">$99</span></div>
+      <div class="prow"><span class="pn" data-i18n="svcTireT">Tires &amp; Alignment</span><span class="pd"></span><span class="pp">$119</span></div>
+      <div class="prow"><span class="pn" data-i18n="svcBattT">Battery &amp; Electrical</span><span class="pd"></span><span class="pp">$139</span></div>
+      <div class="prow"><span class="pn" data-i18n="svcTransT">Transmission Service</span><span class="pd"></span><span class="pp">$179</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="whyEyebrow">Why Vega</p>
+      <h2 data-i18n="whyH">No surprises. That is the whole pitch.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9232E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 14l2 2 4-4"/></svg></div>
+        <h3 data-i18n="why1T">Price in writing</h3>
+        <p data-i18n="why1P">You approve the exact price before we start. The number does not change at pickup.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9232E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3 data-i18n="why2T">Same-day on most jobs</h3>
+        <p data-i18n="why2P">In by the morning, out by the evening, on the work most cars come in for.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9232E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></div>
+        <h3 data-i18n="why3T">Certified techs</h3>
+        <p data-i18n="why3P">ASE-certified mechanics, with dealer-level scanners on every bay.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9232E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3 data-i18n="why4T">12-month warranty</h3>
+        <p data-i18n="why4P">Parts and labor covered for 12 months or 12,000 miles, in writing.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="num">1</span>
+        <div><h3 data-i18n="step1T">Call or request online</h3><p data-i18n="step1P">Tell us what the car is doing and we set your time to come in.</p></div>
+      </div>
+      <div class="step reveal">
+        <span class="num">2</span>
+        <div><h3 data-i18n="step2T">Drop it off</h3><p data-i18n="step2P">Free courtesy check first. You get the written price before any work.</p></div>
+      </div>
+      <div class="step reveal">
+        <span class="num">3</span>
+        <div><h3 data-i18n="step3T">Drive</h3><p data-i18n="step3P">Pay the price you approved, with the warranty in your glove box.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="revEyebrow">Word on the Street</p>
+      <h2 data-i18n="revH">Neighbors trust the shop.</h2>
+    </div>
+    <div class="rev-grid">
+      <article class="rev reveal">
+        <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p data-i18n="rev1">“They showed me the old parts and the exact price before starting. Nobody does that anymore.”</p>
+        <div class="who">Jorge M. · Hialeah</div>
+      </article>
+      <article class="rev reveal">
+        <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p data-i18n="rev2">“My AC quit on a Friday afternoon. By Saturday it was blowing cold again.”</p>
+        <div class="who">Danielle R. · Miami</div>
+      </article>
+      <article class="rev reveal">
+        <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p data-i18n="rev3">“Straight answers, fair price, and the car was ready when they said it would be.”</p>
+        <div class="who">Luis F. · Little Havana</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="visitEyebrow">Visit Us</p>
+      <h2 data-i18n="visitH">Find us on Flagler.</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="map-panel reveal" role="img" aria-label="Stylized map showing Vega Auto Repair on West Flagler Street in Miami">
+        <svg viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true">
+          <defs><pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" fill="none" stroke="#2C3138" stroke-width="1"/></pattern></defs>
+          <rect width="600" height="380" fill="#191C20"/>
+          <rect width="600" height="380" fill="url(#grid)"/>
+          <path d="M-10 245 C140 222, 300 262, 610 228" stroke="#D9232E" stroke-width="13" fill="none" opacity=".9"/>
+          <path d="M140 -10 C168 120, 150 260, 185 390" stroke="#3A4048" stroke-width="9" fill="none"/>
+          <path d="M345 -10 C335 130, 365 260, 350 390" stroke="#3A4048" stroke-width="9" fill="none"/>
+          <path d="M-10 105 C200 88, 420 126, 610 96" stroke="#3A4048" stroke-width="9" fill="none"/>
+          <text x="26" y="226" fill="#FAF7F0" font-family="Inter,sans-serif" font-size="15" font-weight="700" letter-spacing="2">W FLAGLER ST</text>
+          <text x="150" y="58" fill="#9AA1AB" font-family="Inter,sans-serif" font-size="12" font-weight="600" letter-spacing="2">SW 48TH AVE</text>
+          <text x="368" y="330" fill="#9AA1AB" font-family="Inter,sans-serif" font-size="12" font-weight="600" letter-spacing="2">FLAGAMI</text>
+        </svg>
+        <div class="pin"><div class="dot"></div><span class="lbl">VEGA AUTO REPAIR</span></div>
+      </div>
+      <div class="visit-info reveal">
+        <h3 data-i18n="visitT">Vega Auto Repair</h3>
+        <p class="addr">4810 W Flagler Street<br>Miami, FL 33126</p>
+        <div class="hours">
+          <div class="hrow"><b data-i18n="hMon">Monday – Friday</b><span>7:30 AM – 6 PM</span></div>
+          <div class="hrow"><b data-i18n="hSat">Saturday</b><span>8 AM – 4 PM</span></div>
+          <div class="hrow"><b data-i18n="hSun">Sunday</b><span data-i18n="hClosed">Closed</span></div>
+        </div>
+        <p data-i18n="visitP">On Flagler near 48th Ave. Free parking behind the shop, and the 11 bus stops at the corner.</p>
+        <div class="visit-ctas">
+          <a class="btn hot" href="tel:+13055550138" data-i18n="ctaCall2">Call the Shop</a>
+          <a class="btn ghost" href="#book" data-i18n="ctaForm">Request a Visit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book-sec" id="book">
+  <div class="wrap">
+    <div class="est-head reveal">
+      <p class="eyebrow" data-i18n="bookEyebrow">Book a Visit</p>
+      <h2 data-i18n="bookH">Request your visit.</h2>
+      <p data-i18n="bookP">Send the request and we call you back to lock in your time. No work ever starts without your written approval.</p>
+    </div>
+    <div class="book-card reveal" id="bookCard">
+      <form id="bookForm" novalidate>
+        <label for="fName" data-i18n="fNameL">Your name</label>
+        <input id="fName" name="name" type="text" autocomplete="name" data-i18n-ph="fNamePh" placeholder="Your name" required>
+        <label for="fPhone" data-i18n="fPhoneL">Phone</label>
+        <input id="fPhone" name="phone" type="tel" autocomplete="tel" data-i18n-ph="fPhonePh" placeholder="(305) 555-0000" required>
+        <label for="fVehicle" data-i18n="fVehL">Your vehicle</label>
+        <input id="fVehicle" name="vehicle" type="text" data-i18n-ph="fVehPh" placeholder="2019 Toyota Camry" required>
+        <label for="fNeed" data-i18n="fNeedL">What does it need?</label>
+        <textarea id="fNeed" name="need" rows="3" data-i18n-ph="fNeedPh" placeholder="Brakes are squeaking and the AC is warm…" required></textarea>
+        <button class="btn hot" type="submit" style="width:100%" data-i18n="fSend">Send My Request</button>
+      </form>
+      <div class="book-done" role="status">
+        <p class="big" data-i18n="doneT">Request received.</p>
+        <p data-i18n="doneP">Thank you. We will call you shortly to confirm your time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap ft">
+    <a class="logo" href="#top" aria-label="Vega Auto Repair">
+      <svg class="nut" viewBox="0 0 32 32" aria-hidden="true" width="30" height="30"><rect width="32" height="32" rx="7" fill="#22262C"/><path d="M16 6l8.7 5v10L16 26l-8.7-5V11z" fill="none" stroke="#D9232E" stroke-width="2.6"/><circle cx="16" cy="16" r="3.6" fill="#FAF7F0"/></svg>
+      <span class="lt"><b>VEGA</b><span data-i18n="logoSub2">Auto Repair</span></span>
+    </a>
+    <p data-i18n="footP">Family-run auto repair on Flagler in Miami. Fixed right and priced fair since 2009.</p>
+    <p class="pol"><span data-i18n="polH">Policies</span>: <a href="#" data-i18n="polTerms">Terms</a> · <a href="#" data-i18n="polBill">Billing</a> · <a href="#" data-i18n="polPriv">Privacy</a><br>
+    <span data-i18n="polUpd">Policies last updated December 2026.</span> <span data-i18n="polGuar">Estimates are ranges, not final prices; no results are guaranteed.</span></p>
+    <p class="credit">© 2026 Vega Auto Repair · <span data-i18n="creditW">Website by</span> <a href="https://sebasites.com" target="_blank" rel="noopener">Seba Sites</a></p>
+  </div>
+</footer>
+
+<div class="stickybar" id="stickybar">
+  <div class="blob">
+    <a class="est-b" href="#estimate" data-i18n="barEst">Estimate</a>
+    <a class="call-b" href="tel:+13055550138" data-i18n="barCall">Call the Shop</a>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var lang='en';
+
+/* reveal: content visible by default; script opts into animation */
+document.documentElement.classList.add('anim');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.1});
+$$('.reveal').forEach(function(el){io.observe(el)});
+setTimeout(function(){$$('.reveal').forEach(function(el){el.classList.add('in')})},2200);
+
+/* ticker */
+var tickItems={
+en:['Price in writing before we start','Same-day on most jobs','12-month warranty','Se habla español','Flagler · Miami','Free courtesy check'],
+es:['Precio por escrito antes de empezar','El mismo día en casi todo','Garantía de 12 meses','Se habla español','Flagler · Miami','Revisión de cortesía gratis']
+};
+function renderTicker(){
+  var items=tickItems[lang],half=items.map(function(t){return '<span>'+t+'</span><i>◆</i>'}).join('');
+  $('#tickerTrack').innerHTML=half+half;
+}
+renderTicker();
+
+/* estimate builder */
+var VEH={
+sedan:{mult:1,   en:'Sedan & Coupe', es:'Sedán y Coupé'},
+suv:  {mult:1.15,en:'SUV & Truck',   es:'SUV y Camioneta'},
+euro: {mult:1.35,en:'European',      es:'Europeo'}
+};
+var SVC=[
+ {id:'oil',    base:49,  min:45,  en:'Oil Service',            es:'Aceite y Filtro'},
+ {id:'brakes', base:129, min:90,  en:'Brake Service',          es:'Frenos'},
+ {id:'diag',   base:89,  min:60,  en:'Diagnostics',            es:'Diagnóstico'},
+ {id:'ac',     base:99,  min:75,  en:'AC Service',             es:'Aire Acondicionado'},
+ {id:'tires',  base:119, min:60,  en:'Tires & Alignment',      es:'Gomas y Alineación'},
+ {id:'battery',base:139, min:30,  en:'Battery & Electrical',   es:'Batería y Eléctrico'},
+ {id:'trans',  base:179, min:120, en:'Transmission Service',   es:'Transmisión'}
+];
+var curVeh='sedan', selected={};
+function itemPrice(s){return Math.round(s.base*VEH[curVeh].mult)}
+function svcName(s){return lang==='es'?s.es:s.en}
+function vehName(){return lang==='es'?VEH[curVeh].es:VEH[curVeh].en}
+function fmtTime(m){
+  var h=Math.floor(m/60),r=m%60,hu=(lang==='es')?'h':'hr';
+  if(h&&r)return '≈ '+h+' '+hu+' '+r+' min';
+  if(h)return '≈ '+h+' '+hu;
+  return '≈ '+r+' min';
+}
+var svcChips=$('#svcChips'),sumItems=$('#sumItems'),sumTotal=$('#sumTotal'),
+    sumTime=$('#sumTime'),sumVehicle=$('#sumVehicle'),sumPanel=$('#sumPanel');
+
+function renderChips(){
+  svcChips.innerHTML='';
+  SVC.forEach(function(s){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='schip'+(selected[s.id]?' on':'');
+    b.setAttribute('aria-pressed',selected[s.id]?'true':'false');
+    b.innerHTML='<span class="ck">✓</span><span>'+svcName(s)+'</span><span class="fp">$'+itemPrice(s)+'</span>';
+    b.addEventListener('click',function(){
+      if(selected[s.id]){delete selected[s.id]}else{selected[s.id]=true}
+      renderChips();renderEst(true);
+    });
+    svcChips.appendChild(b);
+  });
+}
+function chosen(){return SVC.filter(function(s){return selected[s.id]})}
+function renderEst(anim){
+  var list=chosen();
+  sumVehicle.textContent=vehName();
+  if(!list.length){
+    sumItems.innerHTML='<p class="sum-empty" data-empty="1">'+(lang==='es'?'Toca los servicios que necesitas y el estimado se arma aquí.':'Tap the services you need and the estimate builds here.')+'</p>';
+    sumTotal.textContent='—';sumTime.textContent='—';
+  }else{
+    var low=0,mins=0,html='';
+    list.forEach(function(s){
+      var p=itemPrice(s);low+=p;mins+=s.min;
+      html+='<div class="sum-row"><span class="sn">'+svcName(s)+'</span><span class="sd"></span><span class="sp">$'+p+'</span></div>';
+    });
+    sumItems.innerHTML=html;
+    sumTotal.textContent='$'+low+' – $'+Math.round(low*1.25);
+    sumTime.textContent=fmtTime(mins);
+  }
+  if(anim&&!REDUCE){
+    sumPanel.classList.remove('swap');void sumPanel.offsetWidth;sumPanel.classList.add('swap');
+  }
+}
+$$('#vehChips .vchip').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    $$('#vehChips .vchip').forEach(function(b){b.classList.remove('on')});
+    btn.classList.add('on');
+    curVeh=btn.getAttribute('data-veh');
+    renderChips();renderEst(true);
+  });
+});
+renderChips();renderEst(false);
+
+$('#reqBtn').addEventListener('click',function(){
+  var list=chosen();
+  if(!list.length){
+    svcChips.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'});
+    if(!REDUCE){svcChips.classList.remove('pulse');void svcChips.offsetWidth;svcChips.classList.add('pulse')}
+    return;
+  }
+  var low=0,mins=0,lines=[];
+  list.forEach(function(s){var p=itemPrice(s);low+=p;mins+=s.min;lines.push('- '+svcName(s)+': ~$'+p)});
+  var head=(lang==='es')?'Solicitud de estimado desde la página web:':'Estimate request from the website builder:';
+  var vlab=(lang==='es')?'Vehículo: ':'Vehicle: ';
+  var tlab=(lang==='es')?'Total estimado: ':'Estimated total: ';
+  var tmlab=(lang==='es')?'Tiempo estimado: ':'Estimated time: ';
+  $('#fNeed').value=head+'\n'+vlab+vehName()+'\n'+lines.join('\n')+'\n'+tlab+'$'+low+' – $'+Math.round(low*1.25)+'\n'+tmlab+fmtTime(mins);
+  $('#book').scrollIntoView({behavior:REDUCE?'auto':'smooth'});
+  setTimeout(function(){$('#fName').focus({preventScroll:true})},REDUCE?0:650);
+});
+
+/* booking form: demo submit with in-panel confirmation */
+$('#bookForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#fName'),phone=$('#fPhone'),veh=$('#fVehicle'),need=$('#fNeed'),bad=false;
+  [name,phone,veh,need].forEach(function(f){
+    if(!f.value.trim()){f.style.borderColor='#D9232E';bad=true}else{f.style.borderColor=''}
+  });
+  if(bad)return;
+  $('#bookCard').classList.add('sent');
+  $('#bookCard').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'});
+});
+
+/* sticky bar: hide while scrolling down, return on scroll up */
+var bar=$('#stickybar'),lastY=0;
+window.addEventListener('scroll',function(){
+  var y=window.scrollY;
+  if(y>140&&y>lastY+4){bar.classList.add('hide')}
+  else if(y<lastY-4||y<140){bar.classList.remove('hide')}
+  lastY=y;
+},{passive:true});
+
+/* language */
+var ES={
+banner:'Diseño de muestra por Seba Sites',
+logoSub:'Auto Repair',logoSub2:'Auto Repair',
+navServices:'Servicios',navEstimate:'Estimado',navWhy:'Nosotros',navVisit:'Visítanos',
+callNow:'Llamar al Taller',
+heroEyebrow:'Flagler · Miami · Desde 2009',
+hw1:'Bien',hw2:'Arreglado.',hw3:'Precio',hw4:'Justo.',
+heroSub:'Taller familiar en Flagler. Diagnóstico de nivel concesionario, el precio por escrito antes de empezar, y casi todo listo el mismo día.',
+ctaEst:'Armar un Estimado',ctaCall:'Llamar (305) 555-0138',
+metaSame:'El mismo día en casi todo',metaAse:'Técnicos certificados ASE',metaEs:'Se habla español',
+svcEyebrow:'Servicios',svcH:'Lo que arreglamos, y desde cuánto empieza.',
+svcOilT:'Aceite y Filtro',svcOilP:'Aceite full sintético y filtro, fluidos al nivel y revisión de cortesía de 21 puntos.',
+svcBrakeT:'Frenos',svcBrakeP:'Pastillas, discos y revisión completa de frenos. Te mostramos las piezas viejas, siempre.',
+svcDiagT:'Diagnóstico',svcDiagP:'¿Luz de check engine encendida? Escaneo de nivel concesionario y el diagnóstico por escrito.',
+svcAcT:'Aire Acondicionado',svcAcP:'Recarga, prueba de fugas y reparación de compresor. El aire frío en Miami no es opcional.',
+svcTireT:'Gomas y Alineación',svcTireP:'Rotación, balanceo y alineación láser, para un desgaste parejo y el timón derecho.',
+svcTransT:'Transmisión',svcTransP:'Servicio de fluido, diagnóstico de cambios y reparación en la mayoría de las marcas.',
+svcBattT:'Batería y Eléctrico',
+fromW:'Desde',
+estEyebrow:'Estimado al Instante',estH:'Arma tu estimado en diez segundos.',
+estP:'Elige tu vehículo, toca lo que necesita, y mira el rango y el tiempo antes de llamar.',
+estStep1:'Tu vehículo',estStep2:'Lo que necesita',
+vehSedan:'Sedán y Coupé',vehSuv:'SUV y Camioneta',vehEuro:'Europeo',
+sumVehL:'Vehículo',sumTotalL:'Total estimado',sumTimeL:'Tiempo estimado',
+sumNote:'Esto es un estimado en línea. Confirmamos el precio exacto por escrito después de la revisión de cortesía gratis, antes de empezar cualquier trabajo.',
+reqBtn:'Solicitar Esta Visita',
+plH:'Todos los servicios, precios iniciales',
+whyEyebrow:'Por Qué Vega',whyH:'Sin sorpresas. Ese es todo el punto.',
+why1T:'Precio por escrito',why1P:'Apruebas el precio exacto antes de empezar. El número no cambia al recoger.',
+why2T:'El mismo día en casi todo',why2P:'Entra en la mañana y sale en la tarde, en el trabajo que la mayoría de los carros necesitan.',
+why3T:'Técnicos certificados',why3P:'Mecánicos certificados ASE, con escáneres de nivel concesionario en cada bahía.',
+why4T:'Garantía de 12 meses',why4P:'Piezas y mano de obra cubiertas por 12 meses o 12,000 millas, por escrito.',
+step1T:'Llama o pide en línea',step1P:'Cuéntanos qué está haciendo el carro y te damos tu hora para venir.',
+step2T:'Déjalo en el taller',step2P:'Revisión de cortesía gratis primero. Recibes el precio por escrito antes de cualquier trabajo.',
+step3T:'Maneja',step3P:'Pagas el precio que aprobaste, con la garantía en la guantera.',
+revEyebrow:'Lo que Dice el Barrio',revH:'Los vecinos confían en el taller.',
+rev1:'“Me mostraron las piezas viejas y el precio exacto antes de empezar. Ya nadie hace eso.”',
+rev2:'“El aire me dejó de funcionar un viernes en la tarde. El sábado ya estaba tirando frío otra vez.”',
+rev3:'“Respuestas claras, precio justo, y el carro listo a la hora que dijeron.”',
+visitEyebrow:'Visítanos',visitH:'Encuéntranos en Flagler.',visitT:'Vega Auto Repair',
+hMon:'Lunes a Viernes',hSat:'Sábado',hSun:'Domingo',hClosed:'Cerrado',
+visitP:'En Flagler cerca de la 48 Ave. Parqueo gratis detrás del taller, y la guagua 11 para en la esquina.',
+ctaCall2:'Llamar al Taller',ctaForm:'Solicitar una Visita',
+bookEyebrow:'Reserva tu Visita',bookH:'Solicita tu visita.',
+bookP:'Envía la solicitud y te llamamos para confirmar tu hora. Ningún trabajo empieza sin tu aprobación por escrito.',
+fNameL:'Tu nombre',fNamePh:'Tu nombre',fPhoneL:'Teléfono',fPhonePh:'(305) 555-0000',
+fVehL:'Tu vehículo',fVehPh:'Toyota Camry 2019',
+fNeedL:'¿Qué necesita?',fNeedPh:'Los frenos chillan y el aire sale tibio…',
+fSend:'Enviar Mi Solicitud',
+doneT:'Solicitud recibida.',doneP:'Gracias. Te llamamos en breve para confirmar tu hora.',
+footP:'Taller familiar en Flagler, Miami. Bien arreglado y a precio justo desde 2009.',
+polH:'Políticas',polTerms:'Términos',polBill:'Facturación',polPriv:'Privacidad',
+polUpd:'Políticas actualizadas en diciembre de 2026.',polGuar:'Los estimados son rangos, no precios finales; no se garantizan resultados.',
+creditW:'Página web por',barEst:'Estimado',barCall:'Llamar al Taller'
+};
+var ENcache={};
+$$('[data-i18n]').forEach(function(el){ENcache[el.getAttribute('data-i18n')]=el.innerHTML});
+$$('[data-i18n-ph]').forEach(function(el){ENcache['ph:'+el.getAttribute('data-i18n-ph')]=el.getAttribute('placeholder')});
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=(l==='es')?'es':'en';
+  $$('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n');
+    if(l==='es'&&ES[k]!==undefined){el.innerHTML=ES[k]}
+    else if(ENcache[k]!==undefined){el.innerHTML=ENcache[k]}
+  });
+  $$('[data-i18n-ph]').forEach(function(el){
+    var k=el.getAttribute('data-i18n-ph');
+    if(l==='es'&&ES[k]!==undefined){el.setAttribute('placeholder',ES[k])}
+    else if(ENcache['ph:'+k]!==undefined){el.setAttribute('placeholder',ENcache['ph:'+k])}
+  });
+  $('#btn-en').classList.toggle('on',l==='en');
+  $('#btn-es').classList.toggle('on',l==='es');
+  renderTicker();
+  renderChips();
+  renderEst(false);
+}
+$('#btn-en').addEventListener('click',function(){setLang('en')});
+$('#btn-es').addEventListener('click',function(){setLang('es')});
+})();
+</script>
+</body>
+</html>
