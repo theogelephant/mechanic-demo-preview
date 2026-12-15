@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131518'/%3E%3Cpath d='M16 6l8.7 5v10L16 26l-8.7-5V11z' fill='none' stroke='%23D9232E' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23FAF7F0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoRepair","name":"Vega Auto Repair","priceRange":"$$","telephone":"+1-305-555-0138","address":{"@type":"PostalAddress","streetAddress":"4810 W Flagler Street","addressLocality":"Miami","addressRegion":"FL","postalCode":"33126","addressCountry":"US"},"openingHours":["Mo-Fr 07:30-18:00","Sa 08:00-16:00"],"url":"https://theogelephant.github.io/mechanic-demo-preview/"}
 </script>
@@ -38,7 +38,7 @@ a{color:inherit}
 h1,h2{font-family:var(--serif);font-weight:400;color:var(--cream);line-height:1.04;letter-spacing:.01em}
 h2{font-size:clamp(1.9rem,6vw,2.9rem)}
 .eyebrow{font:700 .74rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:.7rem}
-section{padding:1.68rem 0}
+section{padding:1.12rem 0}
 section[id]{scroll-margin-top:74px}
 @media(min-width:861px){section{padding:3.9rem 0}}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
@@ -61,29 +61,41 @@ header.site{position:sticky;top:0;z-index:90;background:rgba(19,21,24,.94);backd
 .hd-call{background:var(--red);color:#fff;font:700 .8rem var(--sans);padding:.55rem .8rem;border-radius:999px;text-decoration:none;flex:none;white-space:nowrap}
 .hd-call:hover{background:var(--red-d)}
 
-/* hero */
-.hero{position:relative;padding:0;overflow:hidden;background:#0B0C0E}
-.hero-bg{position:absolute;inset:-175px 0;will-change:transform}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 42%}
-html.anim .hero-bg img{animation:kenburns 16s ease-out both}
-@keyframes kenburns{from{transform:scale(1.13) translate(-1.4%,1.2%)}to{transform:scale(1.02) translate(0,0)}}
-.hero.off .hero-bg img{animation-play-state:paused}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.62) 0%,rgba(11,12,14,.34) 34%,rgba(11,12,14,.84) 74%,rgba(19,21,24,.97) 100%)}
-.hero-in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(60svh,640px);padding-top:4.2rem;padding-bottom:2.3rem}
-.hero h1{font-size:clamp(2.7rem,11.5vw,5.6rem);text-transform:uppercase}
-.hero h1 .hl{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
-.hero h1 .hl-in{display:inline-block;will-change:transform}
-html.anim .hero h1 .hl-in{animation:riseIn .85s cubic-bezier(.2,.75,.25,1) both}
-html.anim .hero h1 .hl2 .hl-in{animation-delay:.18s}
+/* scroll-film hero: static stacked hero by default (no-JS / reduced motion);
+   html.film (JS on, motion allowed) pins the stage and scrubs 3 frames */
+.film-wrap{position:relative;background:#0B0C0E}
+.film-stage{position:relative;padding:0;min-height:94svh;display:flex;flex-direction:column;overflow:hidden;background:#0B0C0E}
+.film-bg{position:absolute;inset:0;overflow:hidden}
+.film-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 42%;transform:scale(1.06);will-change:transform}
+.film-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.66) 0%,rgba(11,12,14,.38) 34%,rgba(11,12,14,.82) 72%,rgba(19,21,24,.97) 100%)}
+.film-frame{position:relative;z-index:2;flex:1;display:flex;align-items:center;padding:4.6rem 0 1rem}
+.film-frame .film-c{width:100%}
+.film-stage h1,.film-stage .fh2{font-family:var(--serif);font-weight:400;color:var(--cream);font-size:clamp(2.9rem,12vw,6.2rem);text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
+.film-stage .red{color:var(--red)}
+.film-stage h1 .hl{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+.film-stage h1 .hl-in{display:inline-block;will-change:transform}
+html.anim .f1 h1 .hl-in{animation:riseIn .85s cubic-bezier(.2,.75,.25,1) both}
 @keyframes riseIn{from{transform:translateY(112%)}to{transform:translateY(0)}}
-.hero h1 .red{color:var(--red)}
-html.anim .hero .eyebrow{animation:fadeDown .7s ease both}
-html.anim .hero p.sub{animation:fadeUp .7s ease .5s both}
-html.anim .hero-ctas{animation:fadeUp .7s ease .68s both}
+html.anim .f1 .eyebrow{animation:fadeDown .7s ease both}
+html.anim .f1 .fsub{animation:fadeUp .7s ease .5s both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-.hero p.sub{margin:1rem 0 1.4rem;max-width:38ch;font-size:1.05rem;color:#EDEBE4}
+.fsub{margin-top:1rem;max-width:40ch;font-size:1.06rem;color:#EDEBE4;line-height:1.55}
+.f2,.f3{display:none}
+.fphone{display:block;font-family:var(--serif);font-size:clamp(2.35rem,10.5vw,4.9rem);color:var(--cream);line-height:1.05;letter-spacing:.01em}
+.film-ui{position:relative;z-index:3;padding:0 0 1.7rem;transform-origin:50% 100%}
+html.anim .film-ui .hero-ctas{animation:fadeUp .7s ease .68s both}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:.7rem}
+.film-dots{display:none}
+html.film .film-wrap{height:160svh}
+html.film .film-stage{position:sticky;top:0;height:100svh;min-height:0;display:block}
+html.film .film-frame{position:absolute;inset:0;padding:4.4rem 0 12rem}
+html.film .f2,html.film .f3{display:flex;opacity:0}
+html.film .film-ui{position:absolute;left:0;right:0;bottom:0;z-index:5}
+html.film .film-dots{display:flex;position:absolute;right:15px;top:50%;transform:translateY(-50%);flex-direction:column;gap:.5rem;z-index:6}
+.film-dots i{width:8px;height:8px;border-radius:99px;background:rgba(250,247,240,.35);transition:height .3s ease,background .3s ease}
+.film-dots i.on{height:26px;background:var(--red)}
+@media(min-width:861px){html.film .film-wrap{height:250svh}}
 .btn{display:inline-block;font:700 .95rem var(--sans);padding:.92rem 1.7rem;border-radius:999px;text-decoration:none;cursor:pointer;border:1px solid var(--red);text-align:center;transition:background .2s,transform .2s;background:none;color:var(--cream)}
 .btn:hover{transform:translateY(-1px)}
 .btn.hot{background:var(--red);color:#fff}
@@ -102,44 +114,49 @@ html.anim .trust-row>span:nth-child(4){animation-delay:1.16s}
 .trust-row>span{display:inline-flex;align-items:center;gap:.42rem;font:600 .78rem var(--sans);letter-spacing:.03em;color:var(--cream);border:1px solid #5B6470;background:rgba(19,21,24,.6);padding:.42rem .8rem;border-radius:999px;backdrop-filter:blur(4px)}
 .trust-row .stars{color:#F5B921;letter-spacing:.12em;font-size:.8rem}
 
-/* ticker */
-.ticker{background:var(--red);color:#FFF;overflow:hidden;padding:.55rem 0;border-block:3px solid #8F141D}
-.ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
-.ticker span{font:800 .82rem var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:0 1.4rem;white-space:nowrap}
-.ticker i{font-style:normal;color:#7A0E15;align-self:center}
+/* oversized kinetic band */
+.kband{background:#0B0C0E;border-block:1px solid var(--line);overflow:hidden;padding:1.05rem 0}
+.kband-track{display:flex;align-items:center;width:max-content;animation:tick 30s linear infinite;will-change:transform}
+.kb{font-family:var(--serif);font-size:clamp(2.5rem,10.5vw,5rem);line-height:1;white-space:nowrap;padding:0 1.5rem}
+.kb-s{color:var(--cream)}
+.kb-o{color:transparent;-webkit-text-stroke:1.5px rgba(250,247,240,.85)}
+.kb-i{font-style:italic;color:var(--red)}
+.kb-dot{font-family:var(--serif);font-size:clamp(1.5rem,5.5vw,2.8rem);color:var(--steel);line-height:1}
 @keyframes tick{to{transform:translateX(-50%)}}
-.ticker.off .ticker-track{animation-play-state:paused}
+.kband.off .kband-track{animation-play-state:paused}
 
 /* services (light band) */
 .services{background:var(--paper);color:#3C4148}
 .services h2{color:var(--ink)}
-.svc-list{display:grid;gap:.55rem;margin-top:1.2rem}
-.svc{display:flex;gap:.9rem;background:#FFF;border:1px solid #DDD7C9;border-radius:16px;padding:.6rem;align-items:stretch;position:relative;overflow:hidden}
+.svc-list{display:grid;gap:.5rem;margin-top:1.05rem}
+.svc{display:flex;gap:.9rem;background:#FFF;border:1px solid #DDD7C9;border-radius:16px;padding:.55rem;align-items:stretch;position:relative;overflow:hidden}
 .svc .sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 65%);z-index:3}
 .svc.hov .sheen{opacity:1}
 html.anim .reveal.settled.svc{transition:transform .22s ease-out}
 @media(pointer:coarse){html.anim .reveal.settled.svc:active{transform:scale(.985)}}
-.svc .ph{width:100px;flex:none;border-radius:11px;overflow:hidden}
+.svc .ph{width:94px;flex:none;border-radius:11px;overflow:hidden}
 .svc .ph img{width:100%;height:100%;object-fit:cover}
 .svc .tx{display:flex;flex-direction:column;justify-content:center;padding:.1rem .3rem .1rem 0;min-width:0}
-.svc h3{font:700 1.04rem var(--sans);color:var(--ink);line-height:1.25}
-.svc p{font-size:.88rem;line-height:1.45;margin:.2rem 0 .45rem}
+.svc h3{font:700 1rem var(--sans);color:var(--ink);line-height:1.22}
+.svc p{font-size:.86rem;line-height:1.36;margin:.15rem 0 .38rem}
 .svc .from{margin-top:auto;font:800 .92rem var(--sans);color:var(--red)}
 .svc .from small{font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--steel);margin-right:.35rem}
-.add-btn{margin-top:.5rem;align-self:flex-start;font:700 .8rem var(--sans);color:var(--red);background:#FBE9EA;border:1px solid #F0B9BC;border-radius:999px;padding:.42rem .85rem;cursor:pointer;transition:background .18s,color .18s}
+.add-btn{margin-top:.42rem;align-self:flex-start;font:700 .8rem var(--sans);color:var(--red);background:#FBE9EA;border:1px solid #F0B9BC;border-radius:999px;padding:.38rem .85rem;cursor:pointer;transition:background .18s,color .18s}
 .add-btn:hover,.add-btn.added{background:var(--red);color:#fff;border-color:var(--red)}
 
-/* estimate builder */
-.estimate{background:radial-gradient(1100px 480px at 50% -60px,#262B33 0%,var(--bg) 62%)}
-.est-head{text-align:center;max-width:560px;margin:0 auto 1.25rem}
+/* estimate builder: configurator-grade dark panel */
+.estimate{position:relative;overflow:hidden;background:radial-gradient(1100px 480px at 50% -60px,#262B33 0%,var(--bg) 62%)}
+.est-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.estimate .wrap{position:relative;z-index:1}
+.est-head{text-align:center;max-width:560px;margin:0 auto 1.05rem}
 .est-head p{margin-top:.6rem}
-.est-grid{display:grid;gap:1.2rem;max-width:860px;margin:0 auto}
-.est-box{background:var(--card);border:1px solid var(--cardline);border-radius:20px;padding:1rem}
-.est-box h3{font:700 .8rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:.9rem}
+.est-grid{display:grid;gap:1rem;max-width:860px;margin:0 auto}
+.est-box{background:linear-gradient(180deg,#23272E,#1B1E23);border:1px solid #3D434C;border-radius:20px;padding:.92rem;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.est-box h3{font:700 .8rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:.75rem}
 .est-box h3 .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:.78rem;letter-spacing:0;margin-right:.5rem;vertical-align:-6px}
-.vchips{display:flex;flex-wrap:wrap;gap:.55rem;position:relative}
-.vind{position:absolute;left:0;top:0;border-radius:999px;background:var(--red);z-index:0;opacity:0;pointer-events:none;transition:left .38s cubic-bezier(.3,.8,.3,1),top .38s cubic-bezier(.3,.8,.3,1),width .38s cubic-bezier(.3,.8,.3,1),height .38s cubic-bezier(.3,.8,.3,1),opacity .25s ease}
-.vchip{font:700 .92rem var(--sans);padding:.68rem 1.15rem;border-radius:999px;border:1px solid var(--cardline);background:#191C20;color:var(--body);cursor:pointer;transition:all .18s;position:relative;z-index:1}
+.vchips{display:flex;flex-wrap:wrap;gap:2px;position:relative;background:#101216;border:1px solid var(--cardline);border-radius:999px;padding:5px}
+.vind{position:absolute;left:0;top:0;border-radius:999px;background:linear-gradient(180deg,#E32732,var(--red-d));box-shadow:0 6px 18px rgba(217,35,46,.4);z-index:0;opacity:0;pointer-events:none;transition:left .38s cubic-bezier(.3,.8,.3,1),top .38s cubic-bezier(.3,.8,.3,1),width .38s cubic-bezier(.3,.8,.3,1),height .38s cubic-bezier(.3,.8,.3,1),opacity .25s ease}
+.vchip{flex:1 1 auto;text-align:center;font:700 .92rem var(--sans);padding:.6rem .8rem;border-radius:999px;border:0;background:transparent;color:var(--body);cursor:pointer;transition:color .18s;position:relative;z-index:1}
 .vchip.on{background:var(--red);border-color:var(--red);color:#fff}
 .vchips.has-ind .vchip.on{background:transparent;border-color:transparent}
 .schips{display:flex;flex-wrap:wrap;gap:.55rem}
@@ -151,7 +168,8 @@ html.anim .reveal.settled.svc{transition:transform .22s ease-out}
 .schip.on .fp{color:#F0A3A8}
 .schips.pulse{animation:pulseRing .5s ease 2}
 @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(217,35,46,0)}35%{box-shadow:0 0 0 3px rgba(217,35,46,.55)}100%{box-shadow:0 0 0 0 rgba(217,35,46,0)}}
-.sum{background:#191C20;border:1px solid var(--cardline);border-radius:20px;padding:1.1rem}
+.sum{background:linear-gradient(180deg,#1F232A,#131519);border:1px solid #454C56;border-radius:20px;padding:1.1rem;box-shadow:0 26px 60px rgba(0,0,0,.5)}
+@keyframes chipIn{from{opacity:0;transform:translateY(9px) scale(.96)}to{opacity:1;transform:none}}
 .sum.swap{animation:sumIn .35s ease both}
 @keyframes sumIn{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
 .sum.bump{animation:sumBump .45s ease}
@@ -168,9 +186,9 @@ html.anim .reveal.settled.svc{transition:transform .22s ease-out}
 .sum-row .sd{flex:1;border-bottom:1px dotted #454B54;transform:translateY(-4px)}
 .sum-row .sp{font:700 .95rem var(--sans);color:var(--cream)}
 .sum-empty{font-size:.95rem;color:var(--muted)}
-.sum-total{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid var(--cardline);margin-top:1rem;padding-top:1rem}
+.sum-total{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid var(--cardline);margin-top:.8rem;padding-top:.8rem}
 .sum-total .tl{font:700 .78rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.sum-total .tv{font-family:var(--serif);font-size:1.9rem;color:var(--cream);line-height:1;white-space:nowrap}
+.sum-total .tv{font-family:var(--serif);font-size:clamp(2.35rem,8.5vw,3.15rem);color:var(--cream);line-height:1;white-space:nowrap}
 .sum-time{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-top:.45rem}
 .sum-time .tl{font:700 .78rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .sum-time .tv{font:700 1.05rem var(--sans);color:var(--cream);white-space:nowrap}
@@ -180,35 +198,45 @@ html.anim .reveal.settled.svc{transition:transform .22s ease-out}
 .dg{display:inline-block;height:1em;overflow:hidden;vertical-align:baseline}
 .dg-in{display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.3,.8,.3,1);will-change:transform}
 .dg-in i{font-style:normal;height:1em;line-height:1;display:block;text-align:center}
-.sum-note{font-size:.84rem;color:var(--muted);margin-top:.9rem;line-height:1.55}
-.sum .btn{width:100%;margin-top:.95rem}
-.price-list{max-width:860px;margin:1.25rem auto 0;border-top:1px solid var(--line)}
-.price-list h4{font:700 .78rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:1.15rem 0 .25rem}
-.prow{display:flex;align-items:baseline;gap:.6rem;padding:.3rem 0}
-.prow .pn{font:600 .98rem var(--sans);color:var(--cream)}
-.prow .pd{flex:1;border-bottom:1px dotted #454B54;transform:translateY(-4px)}
-.prow .pp{font:700 .98rem var(--sans);color:var(--red)}
+.sum-note{font-size:.84rem;color:var(--muted);margin-top:.7rem;line-height:1.5}
+.sum .btn{width:100%;margin-top:.8rem}
+
 
 /* why + steps (light band) */
 .why{background:var(--paper);color:#3C4148}
 .why h2{color:var(--ink)}
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.2rem}
-.why-card{background:#FFF;border:1px solid #DDD7C9;border-radius:16px;padding:.85rem .95rem}
-.why-card .ic{width:38px;height:38px;border-radius:11px;background:#FBE9EA;display:flex;align-items:center;justify-content:center;margin-bottom:.6rem}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1.05rem}
+.why-card{background:#FFF;border:1px solid #DDD7C9;border-radius:16px;padding:.75rem .85rem}
+.why-card .ic{width:38px;height:38px;border-radius:11px;background:#FBE9EA;display:flex;align-items:center;justify-content:center;margin-bottom:.5rem}
 .why-card h3{font:700 1rem var(--sans);color:var(--ink);line-height:1.3;margin-bottom:.3rem}
-.why-card p{font-size:.88rem;line-height:1.55}
-.steps{display:grid;gap:.7rem;margin-top:1.15rem}
-.step{display:flex;gap:1rem;background:var(--paper2);border:1px solid #DDD7C9;border-radius:16px;padding:.8rem 1rem;align-items:flex-start}
+.why-card p{font-size:.88rem;line-height:1.48}
+.steps{display:grid;gap:.6rem;margin-top:1rem}
+.step{display:flex;gap:1rem;background:var(--paper2);border:1px solid #DDD7C9;border-radius:16px;padding:.68rem .9rem;align-items:flex-start}
 .step .num{font-family:var(--serif);font-size:1.9rem;color:var(--red);line-height:1;flex:none;width:34px}
 .step h3{font:700 1.02rem var(--sans);color:var(--ink);margin-bottom:.2rem}
-.step p{font-size:.9rem;line-height:1.55}
+.step p{font-size:.9rem;line-height:1.48}
 
-/* recent work */
-.work{background:var(--bg)}
-.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.15rem}
-.work-item{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--alt)}
-.work-item img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.work-item figcaption{font:600 .8rem var(--sans);color:var(--body);padding:.55rem .7rem;line-height:1.4}
+/* tappable car */
+.tapcar{background:radial-gradient(900px 420px at 50% -40px,#22262C 0%,var(--bg) 65%)}
+.tap-sub{margin-top:.6rem;max-width:54ch}
+.car-layout{display:grid;gap:.75rem;margin-top:1.1rem}
+.car-stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0B0C0E;aspect-ratio:3/2}
+.car-stage>img{width:100%;height:100%;object-fit:cover}
+.spot{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;padding:0;border-radius:50%;border:1.5px solid rgba(250,247,240,.92);background:rgba(19,21,24,.38);cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;transition:background .2s ease,border-color .2s ease,transform .15s ease}
+.spot:active{transform:scale(.92)}
+.spot i{width:13px;height:13px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(217,35,46,.35);display:block}
+.spot::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid rgba(217,35,46,.7);animation:hotPulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes hotPulse{0%{transform:scale(1);opacity:.95}70%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
+.spot.on{background:var(--red);border-color:var(--red)}
+.spot.on i{background:#fff;box-shadow:none}
+.car-panel{background:linear-gradient(180deg,#1F232A,#17191D);border:1px solid #454C56;border-radius:18px;padding:.9rem 1.05rem;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.car-panel.swap{animation:sumIn .3s ease both}
+.car-panel h3{font:700 1.18rem var(--sans);color:var(--cream);flex:1 1 100%;line-height:1.25}
+.car-panel p{font-size:.93rem;line-height:1.5;flex:1 1 200px}
+.cp-from{font:800 1.08rem var(--sans);color:var(--cream);white-space:nowrap}
+.cp-from small{display:block;font:600 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.car-panel .add-btn{margin-top:0;background:var(--red);color:#fff;border-color:var(--red);font-size:.86rem;padding:.55rem 1.05rem}
+.car-panel .add-btn:hover{background:var(--red-d)}
 
 /* reviews */
 .reviews{background:var(--paper2);color:#3C4148}
@@ -230,7 +258,7 @@ html.anim .reveal.settled.svc{transition:transform .22s ease-out}
 
 /* visit */
 .visit-grid{display:grid;gap:1.15rem;margin-top:1.25rem}
-.map-panel{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#191C20;min-height:228px}
+.map-panel{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#191C20;min-height:184px}
 .map-panel svg{position:absolute;inset:0;width:100%;height:100%}
 .pin{position:absolute;left:56%;top:62%;transform:translate(-50%,-100%);text-align:center}
 .pin .dot{width:20px;height:20px;margin:0 auto;border-radius:50%;background:var(--red);border:3px solid var(--cream);box-shadow:0 0 0 0 rgba(217,35,46,.55);animation:pulse 2.2s ease-out infinite}
@@ -239,7 +267,7 @@ html.anim .reveal.settled.svc{transition:transform .22s ease-out}
 .visit-info h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--cream);margin-bottom:.5rem}
 .visit-info .addr{font-size:1.05rem;color:var(--cream)}
 .hours{margin:1.05rem 0;border-top:1px solid var(--line)}
-.hours .hrow{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.hours .hrow{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
 .hours .hrow b{color:var(--cream);font-weight:600}
 .visit-ctas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.15rem}
 
@@ -249,10 +277,10 @@ html.anim .reveal.settled.svc{transition:transform .22s ease-out}
 .avail .live{width:10px;height:10px;flex:none;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(62,207,110,.5);animation:pulse 2s ease-out infinite}
 .avail .shim{background:linear-gradient(100deg,#D8F3DF 38%,#FFFFFF 50%,#D8F3DF 62%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimMove 1.7s ease .3s both}
 @keyframes shimMove{from{background-position:110% 0}to{background-position:-110% 0}}
-.book-card{background:var(--card);border:1px solid var(--cardline);border-radius:20px;padding:1.1rem;max-width:640px;margin:.95rem auto 0}
+.book-card{background:var(--card);border:1px solid var(--cardline);border-radius:20px;padding:1rem;max-width:640px;margin:.85rem auto 0}
 @media(min-width:861px){.book-card{padding:1.6rem}}
-.book-card label{display:block;font:600 .82rem var(--sans);letter-spacing:.06em;color:var(--cream);margin:0 0 .35rem}
-.book-card input,.book-card textarea,.book-card select{width:100%;background:#14161A;border:1px solid var(--cardline);border-radius:12px;color:var(--cream);font:400 .98rem var(--sans);padding:.7rem .95rem;margin-bottom:.7rem}
+.book-card label{display:block;font:600 .82rem var(--sans);letter-spacing:.06em;color:var(--cream);margin:0 0 .3rem}
+.book-card input,.book-card textarea,.book-card select{width:100%;background:#14161A;border:1px solid var(--cardline);border-radius:12px;color:var(--cream);font:400 .98rem var(--sans);padding:.62rem .95rem;margin-bottom:.58rem}
 .book-card select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239AA1AB' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.4rem}
 .book-card input::placeholder,.book-card textarea::placeholder{color:#7C838E}
 .book-card input,.book-card textarea,.book-card select{transition:border-color .25s ease,box-shadow .25s ease}
@@ -268,17 +296,17 @@ html.anim .reveal.settled.svc{transition:transform .22s ease-out}
 /* faq */
 .faq{background:var(--paper);color:#3C4148}
 .faq h2{color:var(--ink)}
-.faq-list{margin-top:1.3rem;display:grid;gap:.6rem}
+.faq-list{margin-top:1.1rem;display:grid;gap:.52rem}
 .faq-item{background:#FFF;border:1px solid #DDD7C9;border-radius:14px;overflow:hidden}
-.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;cursor:pointer;text-align:left;font:700 .99rem var(--sans);color:var(--ink);padding:.78rem 1.05rem}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;cursor:pointer;text-align:left;font:700 .99rem var(--sans);color:var(--ink);padding:.68rem 1.05rem}
 .faq-q .fx{flex:none;width:26px;height:26px;border-radius:50%;background:#FBE9EA;color:var(--red);display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;transition:transform .25s}
 .faq-item.open .faq-q .fx{transform:rotate(45deg)}
 .faq-a{height:0;overflow:hidden;padding:0 1.05rem;font-size:.93rem;line-height:1.6;transition:height .38s cubic-bezier(.3,.8,.3,1)}
 .faq-item.open .faq-a{padding-bottom:1rem}
 
 /* footer */
-footer{background:#0B0C0E;border-top:1px solid var(--line);padding:1.9rem 0 7.2rem}
-.ft{display:grid;gap:1.6rem}
+footer{background:#0B0C0E;border-top:1px solid var(--line);padding:1.6rem 0 6.3rem}
+.ft{display:grid;gap:1.35rem}
 .ft .logo .lt b{font-size:1.15rem}
 footer p{font-size:.9rem;max-width:52ch}
 .pol{font-size:.84rem;color:var(--muted)}
@@ -309,7 +337,10 @@ html.anim .reveal.settled{transition:none}
   .hd nav a{font:600 .88rem var(--sans);color:var(--body);text-decoration:none}
   .hd nav a:hover{color:var(--red)}
   .hd-call{font-size:.88rem;padding:.62rem 1.15rem}
-  .hero-in{min-height:640px;padding-bottom:5.2rem}
+  .car-layout{grid-template-columns:1.45fr 1fr;align-items:stretch}
+  .car-panel{flex-direction:column;align-items:flex-start;justify-content:center;gap:.7rem}
+  .car-panel p{flex:none}
+  .car-panel h3{flex:none;font-size:1.35rem}
   .svc-list{grid-template-columns:repeat(3,1fr);gap:1.1rem}
   .svc{flex-direction:column;padding:0;overflow:hidden;gap:0}
   .svc .ph{width:100%;aspect-ratio:16/10;border-radius:0}
@@ -331,7 +362,7 @@ html.anim .reveal.settled{transition:none}
   .lang-toggle button{padding:.4rem .62rem}
 }
 @media(prefers-reduced-motion:reduce){
-  .ticker-track,.pin .dot,.avail .live,.hero h1 .hl-in,.hero .eyebrow,.hero p.sub,.hero-ctas,.trust-row>span,.sum-row,.schips.pulse,.hero-bg img,.btn.sheen::after,#reqBtn.pulse-once,.sum.bump,.avail .shim{animation:none}
+  .kband-track,.pin .dot,.avail .live,.f1 h1 .hl-in,.f1 .eyebrow,.f1 .fsub,.hero-ctas,.trust-row>span,.sum-row,.schips.pulse,.btn.sheen::after,#reqBtn.pulse-once,.sum.bump,.avail .shim,.spot::after,.car-panel.swap,.schip{animation:none}
   html{scroll-behavior:auto}
   html.anim .reveal{transition:none}
   .faq-a{transition:none}
@@ -365,26 +396,74 @@ html.anim .reveal.settled{transition:none}
   </div>
 </header>
 
-<section class="hero" id="top">
-  <div class="hero-bg"><img src="img/photo-lift.jpg" alt="A silver Honda raised on a lift in a Miami workshop while a mechanic works underneath" fetchpriority="high"></div>
-  <div class="wrap hero-in">
-    <p class="eyebrow" data-i18n="heroEyebrow">Flagler · Miami · Since <span class="cu" data-cu="2009" data-from="1990">2009</span></p>
-    <h1><span class="hl"><span class="hl-in"><span class="w" data-i18n="hw1">Fixed</span> <span class="w" data-i18n="hw2">Right.</span></span></span><span class="hl hl2"><span class="hl-in"><span class="w red" data-i18n="hw3">Priced</span> <span class="w red" data-i18n="hw4">Fair.</span></span></span></h1>
-    <p class="sub" data-i18n="heroSub">Family-run auto repair on Flagler. Dealer-level diagnostics, the price in writing before we start, and most jobs done the same day.</p>
-    <div class="hero-ctas">
-      <a class="btn hot sheen" href="tel:+13055550138" data-i18n="ctaCall">Call the Shop · (305) 555-0138</a>
-      <a class="btn ghost" href="#estimate" data-i18n="ctaEst">Get Instant Estimate</a>
+<div class="film-wrap" id="top">
+  <section class="film-stage" id="filmStage" aria-label="Vega Auto Repair">
+    <div class="film-bg"><img id="filmBgImg" src="img/photo-lift.jpg" alt="A silver Honda raised on a lift in a Miami workshop while a mechanic works underneath" fetchpriority="high"></div>
+    <div class="film-frame f1" id="filmF1">
+      <div class="wrap film-c">
+        <p class="eyebrow" data-i18n="heroEyebrow">Flagler · Miami · Since <span class="cu" data-cu="2009" data-from="1990">2009</span></p>
+        <h1><span class="hl"><span class="hl-in"><span class="w" data-i18n="hw1">Fixed</span> <span class="w" data-i18n="hw2">Right.</span></span></span></h1>
+        <p class="fsub" data-i18n="heroSub">Family-run auto repair on Flagler. Dealer-level diagnostics, the price in writing before we start, and most jobs done the same day.</p>
+      </div>
     </div>
-    <div class="trust-row">
-      <span><span class="stars" aria-hidden="true">★★★★★</span><span data-i18n="trustRated">Top-rated by Miami drivers</span></span>
-      <span data-i18n="trustAse">ASE-Certified</span>
-      <span data-i18n="trustWarr"><span class="cu" data-cu="12">12</span>-Month / <span class="cu" data-cu="12000" data-fmt="comma">12,000</span>-Mile Warranty</span>
-      <span data-i18n="trustEs">Se Habla Español</span>
+    <div class="film-frame f2" id="filmF2" aria-hidden="true">
+      <div class="wrap film-c">
+        <p class="fh2"><span class="w red" data-i18n="hw3">Priced</span> <span class="w red" data-i18n="hw4">Fair.</span></p>
+        <p class="fsub" data-i18n="film2Sub">The exact price in writing before we start. It never changes at pickup.</p>
+      </div>
+    </div>
+    <div class="film-frame f3" id="filmF3" aria-hidden="true">
+      <div class="wrap film-c">
+        <p class="eyebrow" data-i18n="film3Eyebrow">Call the Shop</p>
+        <span class="fphone">(305) 555-0138</span>
+        <p class="fsub" data-i18n="film3Sub">Open today until 6 PM. Most jobs done the same day.</p>
+      </div>
+    </div>
+    <div class="film-ui" id="filmUI">
+      <div class="wrap">
+        <div class="hero-ctas">
+          <a class="btn hot sheen" href="tel:+13055550138" data-i18n="ctaCall">Call the Shop · (305) 555-0138</a>
+          <a class="btn ghost" href="#estimate" data-i18n="ctaEst">Get Instant Estimate</a>
+        </div>
+        <div class="trust-row">
+          <span><span class="stars" aria-hidden="true">★★★★★</span><span data-i18n="trustRated">Top-rated by Miami drivers</span></span>
+          <span data-i18n="trustAse">ASE-Certified</span>
+          <span data-i18n="trustWarr"><span class="cu" data-cu="12">12</span>-Month / <span class="cu" data-cu="12000" data-fmt="comma">12,000</span>-Mile Warranty</span>
+          <span data-i18n="trustEs">Se Habla Español</span>
+        </div>
+      </div>
+    </div>
+    <div class="film-dots" id="filmDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  </section>
+</div>
+
+<div class="kband" aria-hidden="true"><div class="kband-track" id="kbandTrack"></div></div>
+
+<section class="tapcar" id="tapcar">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="tapEyebrow">Interactive</p>
+      <h2 data-i18n="tapH">Tap the car. See the price.</h2>
+      <p class="tap-sub" data-i18n="tapP">Five things we fix every day, right where they live on the car. Tap a light and get the starting price.</p>
+    </div>
+    <div class="car-layout reveal">
+      <div class="car-stage">
+        <img src="img/photo-lift.jpg" alt="A silver Honda raised on a lift with its front wheel off, a tire stack and oil bottles nearby" loading="lazy">
+        <button class="spot" type="button" data-hot="oil" style="left:21%;top:37%" aria-label="Oil Service"><i aria-hidden="true"></i></button>
+        <button class="spot" type="button" data-hot="battery" style="left:57%;top:33%" aria-label="Battery &amp; Electrical"><i aria-hidden="true"></i></button>
+        <button class="spot" type="button" data-hot="brakes" style="left:65%;top:46%" aria-label="Brake Service"><i aria-hidden="true"></i></button>
+        <button class="spot" type="button" data-hot="diag" style="left:53%;top:67%" aria-label="Diagnostics"><i aria-hidden="true"></i></button>
+        <button class="spot" type="button" data-hot="tires" style="left:30%;top:84%" aria-label="Tires &amp; Alignment"><i aria-hidden="true"></i></button>
+      </div>
+      <div class="car-panel" id="carPanel">
+        <h3 id="carName">Brake Service</h3>
+        <p id="carDesc">Pads, rotors and a full brake inspection. We show you the old parts, every time.</p>
+        <span class="cp-from"><small data-i18n="fromW">From</small><span id="carPrice">$129</span></span>
+        <button class="add-btn" id="carAdd" type="button" data-add="brakes" data-i18n="addBtn">Add to Estimate</button>
+      </div>
     </div>
   </div>
 </section>
-
-<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
 
 <section class="services" id="services">
   <div class="wrap">
@@ -461,6 +540,7 @@ html.anim .reveal.settled{transition:none}
 </section>
 
 <section class="estimate" id="estimate">
+  <canvas class="est-canvas" id="estCanvas" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="est-head reveal">
       <p class="eyebrow" data-i18n="estEyebrow">Instant Estimate</p>
@@ -492,16 +572,6 @@ html.anim .reveal.settled{transition:none}
         <p class="sum-note" data-i18n="sumNote">Online estimate only. Exact price confirmed in writing after free courtesy check.</p>
         <button class="btn hot" id="reqBtn" type="button" data-i18n="reqBtn">Book This Estimate</button>
       </div>
-    </div>
-    <div class="price-list reveal">
-      <h4 data-i18n="plH">All services, starting prices</h4>
-      <div class="prow"><span class="pn" data-i18n="svcOilT">Oil Service</span><span class="pd"></span><span class="pp">$49</span></div>
-      <div class="prow"><span class="pn" data-i18n="svcBrakeT">Brake Service</span><span class="pd"></span><span class="pp">$129</span></div>
-      <div class="prow"><span class="pn" data-i18n="svcDiagT">Diagnostics</span><span class="pd"></span><span class="pp">$89</span></div>
-      <div class="prow"><span class="pn" data-i18n="svcAcT">AC Service</span><span class="pd"></span><span class="pp">$99</span></div>
-      <div class="prow"><span class="pn" data-i18n="svcTireT">Tires &amp; Alignment</span><span class="pd"></span><span class="pp">$119</span></div>
-      <div class="prow"><span class="pn" data-i18n="svcBattT">Battery &amp; Electrical</span><span class="pd"></span><span class="pp">$139</span></div>
-      <div class="prow"><span class="pn" data-i18n="svcTransT">Transmission Service</span><span class="pd"></span><span class="pp">$179</span></div>
     </div>
   </div>
 </section>
@@ -547,29 +617,6 @@ html.anim .reveal.settled{transition:none}
         <span class="num">3</span>
         <div><h3 data-i18n="step3T">Approve &amp; Drive</h3><p data-i18n="step3P">Pay the price you approved, with the warranty in your glove box.</p></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="work" id="work">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow" data-i18n="workEyebrow">Recent Work</p>
-      <h2 data-i18n="workH">Off the lifts this week.</h2>
-    </div>
-    <div class="work-grid">
-      <figure class="work-item reveal">
-        <img src="img/photo-trans.jpg" alt="A transmission lowered from a raised car for service" loading="lazy">
-        <figcaption data-i18n="work1">Transmission out for service</figcaption>
-      </figure>
-      <figure class="work-item reveal">
-        <img src="img/photo-brakes.jpg" alt="A brake rotor and caliper being serviced by hand" loading="lazy">
-        <figcaption data-i18n="work2">Brakes: rotors and pads</figcaption>
-      </figure>
-      <figure class="work-item reveal">
-        <img src="img/photo-diag.jpg" alt="A tablet scanner reading live diagnostic data in a car" loading="lazy">
-        <figcaption data-i18n="work3">Diagnostics: live-data scan</figcaption>
-      </figure>
     </div>
   </div>
 </section>
@@ -740,7 +787,7 @@ html.anim .reveal.settled{transition:none}
           </div>
         </div>
         <label for="fProblem" data-i18n="fProbL">Describe the problem</label>
-        <textarea id="fProblem" name="problem" rows="3" data-i18n-ph="fProbPh" placeholder="Brakes are squeaking and the AC is warm…"></textarea>
+        <textarea id="fProblem" name="problem" rows="2" data-i18n-ph="fProbPh" placeholder="Brakes are squeaking and the AC is warm…"></textarea>
         <button class="btn hot" type="submit" style="width:100%" data-i18n="fSend">Request My Visit</button>
       </form>
       <div class="book-done" role="status">
@@ -831,11 +878,37 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){
 $$('.reveal').forEach(function(el){io.observe(el)});
 setTimeout(function(){$$('.reveal').forEach(function(el){el.classList.add('in');setTimeout(function(){el.classList.add('settled')},1250)})},2200);
 
-/* hero: pause Ken Burns when off-screen */
-var heroSec=document.querySelector('.hero'),heroBg=document.querySelector('.hero-bg');
-new IntersectionObserver(function(es){es.forEach(function(e){heroSec.classList.toggle('off',!e.isIntersecting)})},{threshold:0}).observe(heroSec);
-/* ticker: pause when off-screen */
-new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{threshold:0}).observe(document.querySelector('.ticker'));
+/* scroll-film hero: JS on + motion allowed pins the stage and scrubs the
+   3 frames from scroll progress. Otherwise the static stacked hero stands. */
+var filmWrap=document.querySelector('.film-wrap'),
+    filmBgImg=document.getElementById('filmBgImg'),
+    filmF1=document.getElementById('filmF1'),filmF2=document.getElementById('filmF2'),
+    filmF3=document.getElementById('filmF3'),filmUI=document.getElementById('filmUI'),
+    filmDots=document.querySelectorAll('#filmDots i'),filmOn=false;
+if(!REDUCE){document.documentElement.classList.add('film');filmOn=true}
+function clamp01(v){return v<0?0:v>1?1:v}
+function seg(p,a,b){return clamp01((p-a)/(b-a))}
+function filmUpdate(){
+  if(!filmOn)return;
+  var total=filmWrap.offsetHeight-window.innerHeight;
+  var p=total>0?clamp01((window.scrollY-filmWrap.offsetTop)/total):0;
+  filmBgImg.style.transform='scale('+(1.05+p*0.13).toFixed(4)+')';
+  var o1=1-seg(p,0.20,0.36);
+  filmF1.style.opacity=String(o1);
+  filmF1.style.transform='translateY('+(-34*(1-o1)).toFixed(1)+'px)';
+  filmF1.style.pointerEvents=o1<0.05?'none':'';
+  var o2=seg(p,0.34,0.48)*(1-seg(p,0.60,0.74));
+  filmF2.style.opacity=String(o2);
+  filmF2.style.transform='translateY('+(26*(1-seg(p,0.34,0.48))).toFixed(1)+'px) scale('+(0.96+0.04*seg(p,0.34,0.48)).toFixed(4)+')';
+  var o3=seg(p,0.68,0.84);
+  filmF3.style.opacity=String(o3);
+  filmF3.style.transform='translateY('+(24*(1-o3)).toFixed(1)+'px) scale('+(0.92+0.13*o3).toFixed(4)+')';
+  filmUI.style.transform='scale('+(1+0.05*seg(p,0.7,1)).toFixed(4)+')';
+  var act=p<0.36?0:(p<0.7?1:2);
+  Array.prototype.forEach.call(filmDots,function(d,i){d.classList.toggle('on',i===act)});
+}
+/* kinetic band: pause when off-screen */
+new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{threshold:0}).observe(document.querySelector('.kband'));
 
 /* count-up numbers (only numbers that already exist as copy) */
 function fmtCu(v,comma){return comma?Number(v).toLocaleString('en-US'):String(v)}
@@ -868,16 +941,19 @@ if(avTxt&&!REDUCE){
   avTxt.addEventListener('animationend',function(){avTxt.classList.remove('shim')});
 }
 
-/* ticker */
-var tickItems={
-en:['Price in writing before we start','Same-day on most jobs','12-month warranty','Se habla español','Flagler · Miami','Free courtesy check'],
-es:['Precio por escrito antes de empezar','El mismo día en casi todo','Garantía de 12 meses','Se habla español','Flagler · Miami','Revisión de cortesía gratis']
+/* oversized kinetic band: solid / outlined / italic serif, EN + ES */
+var bandSets={
+en:[['FIXED RIGHT','s'],['PRICED FAIR','o'],['SAME DAY','i']],
+es:[['BIEN ARREGLADO','s'],['PRECIO JUSTO','o'],['EL MISMO DÍA','i']]
 };
-function renderTicker(){
-  var items=tickItems[lang],half=items.map(function(t){return '<span>'+t+'</span><i>◆</i>'}).join('');
-  $('#tickerTrack').innerHTML=half+half;
+function renderBand(){
+  var set=bandSets[lang],half='';
+  for(var r=0;r<2;r++){
+    set.forEach(function(w){half+='<span class="kb kb-'+w[1]+'">'+w[0]+'</span><span class="kb-dot">·</span>'});
+  }
+  $('#kbandTrack').innerHTML=half+half;
 }
-renderTicker();
+renderBand();
 
 /* estimate builder */
 var VEH={
@@ -887,12 +963,12 @@ truck:{mult:1.25,en:'Truck & Van',     es:'Camioneta y Van'},
 hybrid:{mult:1.2, en:'Hybrid & EV',     es:'Híbrido y Eléctrico'}
 };
 var SVC=[
- {id:'oil',    base:49,  min:45,  en:'Oil Service',            es:'Aceite y Filtro'},
- {id:'brakes', base:129, min:90,  en:'Brake Service',          es:'Frenos'},
- {id:'diag',   base:89,  min:60,  en:'Diagnostics',            es:'Diagnóstico'},
+ {id:'oil',    base:49,  min:45,  en:'Oil Service',            es:'Aceite y Filtro',       dEn:'Full-synthetic oil and filter, fluids topped off, and a 21-point courtesy check.', dEs:'Aceite full sintético y filtro, fluidos al nivel y revisión de cortesía de 21 puntos.'},
+ {id:'brakes', base:129, min:90,  en:'Brake Service',          es:'Frenos',                dEn:'Pads, rotors and a full brake inspection. We show you the old parts, every time.', dEs:'Pastillas, discos y revisión completa de frenos. Te mostramos las piezas viejas, siempre.'},
+ {id:'diag',   base:89,  min:60,  en:'Diagnostics',            es:'Diagnóstico',           dEn:'Dealer-level scan and the diagnosis in writing, before any work starts.', dEs:'Escaneo de nivel concesionario y el diagnóstico por escrito, antes de empezar.'},
  {id:'ac',     base:99,  min:75,  en:'AC Service',             es:'Aire Acondicionado'},
- {id:'tires',  base:119, min:60,  en:'Tires & Alignment',      es:'Gomas y Alineación'},
- {id:'battery',base:139, min:30,  en:'Battery & Electrical',   es:'Batería y Eléctrico'},
+ {id:'tires',  base:119, min:60,  en:'Tires & Alignment',      es:'Gomas y Alineación',    dEn:'Rotation, balancing and laser alignment, for even wear and a straight wheel.', dEs:'Rotación, balanceo y alineación láser, para un desgaste parejo y el timón derecho.'},
+ {id:'battery',base:139, min:30,  en:'Battery & Electrical',   es:'Batería y Eléctrico',   dEn:'Battery testing and replacement, alternators, starters and wiring faults found fast.', dEs:'Prueba y cambio de batería, alternadores, arranques y fallas eléctricas encontradas rápido.'},
  {id:'trans',  base:179, min:120, en:'Transmission Service',   es:'Transmisión'}
 ];
 var curVeh='sedan', selected={oil:true};
@@ -972,13 +1048,15 @@ function setRoll(text){
   rollPrevText=text;rollPrevDigits=digits;
 }
 
+var chipsStaggered=false;
 function renderChips(){
   svcChips.innerHTML='';
-  SVC.forEach(function(s){
+  SVC.forEach(function(s,i){
     var b=document.createElement('button');
     b.type='button';
     b.className='schip'+(selected[s.id]?' on':'');
     b.setAttribute('aria-pressed',selected[s.id]?'true':'false');
+    if(!chipsStaggered&&!REDUCE){b.style.animation='chipIn .45s cubic-bezier(.2,.7,.3,1) '+(i*45)+'ms both'}
     b.innerHTML='<span class="ck">✓</span><span>'+svcName(s)+'</span><span class="fp">$'+itemPrice(s)+'</span>';
     b.addEventListener('click',function(){
       userTouched=true;
@@ -987,6 +1065,7 @@ function renderChips(){
     });
     svcChips.appendChild(b);
   });
+  chipsStaggered=true;
 }
 function chosen(){return SVC.filter(function(s){return selected[s.id]})}
 
@@ -1112,6 +1191,79 @@ if(!REDUCE){
   });
 }
 
+/* tappable car: hotspots on the lift photo open the service panel;
+   the panel's Add button is a normal .add-btn, wired by the block above */
+var carPanel=$('#carPanel'),carAdd=$('#carAdd'),carCur='brakes';
+function svcById(id){for(var i=0;i<SVC.length;i++){if(SVC[i].id===id)return SVC[i]}return SVC[0]}
+function setCar(id,anim){
+  carCur=id;
+  var s=svcById(id);
+  $('#carName').textContent=svcName(s);
+  $('#carDesc').textContent=(lang==='es'?s.dEs:s.dEn);
+  $('#carPrice').textContent='$'+s.base;
+  carAdd.setAttribute('data-add',id);
+  $$('.spot').forEach(function(h){
+    var hid=h.getAttribute('data-hot');
+    h.classList.toggle('on',hid===id);
+    h.setAttribute('aria-label',svcName(svcById(hid)));
+  });
+  syncAddBtns();
+  if(anim&&!REDUCE){carPanel.classList.remove('swap');void carPanel.offsetWidth;carPanel.classList.add('swap')}
+}
+$$('.spot').forEach(function(h){
+  h.addEventListener('click',function(){setCar(h.getAttribute('data-hot'),true)});
+});
+setCar('brakes',false);
+
+/* configurator backdrop: light drifting particles over the estimate panel.
+   Canvas is decorative only; pauses off-screen; skipped under reduced motion. */
+(function(){
+  var cv=$('#estCanvas');
+  if(!cv||REDUCE)return;
+  var ctx=cv.getContext('2d');
+  if(!ctx)return;
+  var W=0,H=0,pts=[],running=false,estSec=$('#estimate');
+  function size(){
+    var r=estSec.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    W=r.width;H=r.height;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function seed(){
+    pts=[];
+    var n=Math.max(24,Math.min(64,Math.round(W*H/26000)));
+    for(var i=0;i<n;i++){
+      pts.push({x:Math.random()*W,y:Math.random()*H,r:0.6+Math.random()*1.7,
+        vy:-(0.08+Math.random()*0.22),vx:(Math.random()-0.5)*0.07,
+        ph:Math.random()*6.283,red:Math.random()<0.22});
+    }
+  }
+  function frame(){
+    if(!running)return;
+    ctx.clearRect(0,0,W,H);
+    var t=Date.now()/1000;
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      p.y+=p.vy;p.x+=p.vx+Math.sin(t*0.6+p.ph)*0.05;
+      if(p.y<-6){p.y=H+6;p.x=Math.random()*W}
+      if(p.x<-6)p.x=W+6;else if(p.x>W+6)p.x=-6;
+      var a=0.14+0.30*(0.5+0.5*Math.sin(t*0.9+p.ph));
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,6.283);
+      ctx.fillStyle=p.red?('rgba(217,35,46,'+(a*0.9).toFixed(3)+')'):('rgba(250,247,240,'+a.toFixed(3)+')');
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  function start(){if(!running){running=true;requestAnimationFrame(frame)}}
+  function stop(){running=false}
+  size();seed();
+  var rsz=null;
+  window.addEventListener('resize',function(){clearTimeout(rsz);rsz=setTimeout(function(){size();seed()},180)});
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start()}else{stop()}})},{threshold:0}).observe(estSec);
+})();
+
 $('#reqBtn').addEventListener('click',function(){
   var list=chosen();
   if(!list.length){
@@ -1235,20 +1387,19 @@ $('#bookForm').addEventListener('submit',function(e){
   $('#bookCard').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'});
 });
 
-/* sticky bar + hero parallax, one rAF-throttled scroll handler.
-   Bar: hidden over the hero, slides up once past it, hides on scroll-down,
+/* sticky bar + film scrub, one rAF-throttled scroll handler.
+   Bar: hidden through the film, slides up once past it, hides on scroll-down,
    returns on scroll-up, and stays out of the way while the form is on screen. */
 var bar=$('#stickybar'),lastY=0,nearForm=false,scrollTick=false;
 function onScroll(){
   scrollTick=false;
   var y=window.scrollY;
-  if(!REDUCE&&y<heroSec.offsetHeight+80){
-    heroBg.style.transform='translate3d(0,'+Math.round(y*0.22)+'px,0)';
-  }
+  filmUpdate();
   if(REDUCE){
     bar.classList.add('show');bar.classList.remove('hide');
   }else{
-    var past=y>window.innerHeight*0.62;
+    var filmEnd=filmWrap.offsetTop+filmWrap.offsetHeight-window.innerHeight;
+    var past=y>filmEnd+window.innerHeight*0.3;
     if(nearForm||!past){bar.classList.remove('show')}
     else if(y>lastY+4){bar.classList.remove('show')}
     else if(y<lastY-4){bar.classList.add('show')}
@@ -1271,6 +1422,10 @@ navServices:'Servicios',navEstimate:'Estimado',navReviews:'Reseñas',navVisit:'V
 heroEyebrow:'Flagler · Miami · Desde <span class="cu" data-cu="2009" data-from="1990">2009</span>',
 hw1:'Bien',hw2:'Arreglado.',hw3:'Precio',hw4:'Justo.',
 heroSub:'Taller familiar en Flagler. Diagnóstico de nivel concesionario, el precio por escrito antes de empezar, y casi todo listo el mismo día.',
+film2Sub:'El precio exacto por escrito antes de empezar. Nunca cambia al recoger.',
+film3Eyebrow:'Llama al Taller',film3Sub:'Abierto hoy hasta las 6 PM. Casi todo listo el mismo día.',
+tapEyebrow:'Interactivo',tapH:'Toca el carro. Mira el precio.',
+tapP:'Cinco cosas que arreglamos todos los días, justo donde van en el carro. Toca una luz y mira el precio inicial.',
 ctaCall:'Llamar al Taller · (305) 555-0138',ctaEst:'Estimado al Instante',
 trustRated:'Muy bien valorado por conductores de Miami',trustAse:'Certificados ASE',trustWarr:'Garantía de <span class="cu" data-cu="12">12</span> Meses / <span class="cu" data-cu="12000" data-fmt="comma">12,000</span> Millas',trustEs:'Se Habla Español',
 svcEyebrow:'Servicios',svcH:'Lo que arreglamos, y desde cuánto empieza.',
@@ -1289,7 +1444,6 @@ vehSedan:'Sedán y Coupé',vehSuv:'SUV y Crossover',vehTruck:'Camioneta y Van',v
 sumVehL:'Vehículo',sumTotalL:'Total estimado',sumTimeL:'Tiempo estimado',
 sumNote:'Estimado en línea solamente. El precio exacto se confirma por escrito después de la revisión de cortesía gratis.',
 reqBtn:'Reservar Este Estimado',
-plH:'Todos los servicios, precios iniciales',
 whyEyebrow:'Por Qué Vega',whyH:'Sin sorpresas. Ese es todo el punto.',
 why1T:'Precio por escrito',why1P:'Apruebas el precio exacto antes de empezar. El número no cambia al recoger.',
 why2T:'El mismo día en casi todo',why2P:'Entra en la mañana y sale en la tarde, en el trabajo que la mayoría de los carros necesitan.',
@@ -1298,8 +1452,6 @@ why4T:'Garantía de 12 meses',why4P:'Piezas y mano de obra cubiertas por <span c
 step1T:'Llama o pide en línea',step1P:'Cuéntanos qué está haciendo el carro y te damos tu hora para venir.',
 step2T:'Revisión de Cortesía Gratis + Precio por Escrito',step2P:'Lo revisamos gratis primero. Recibes el precio por escrito antes de que empiece cualquier trabajo.',
 step3T:'Aprueba y Maneja',step3P:'Pagas el precio que aprobaste, con la garantía en la guantera.',
-workEyebrow:'Trabajo Reciente',workH:'Lo que salió de las bahías esta semana.',
-work1:'Transmisión fuera para servicio',work2:'Frenos: discos y pastillas',work3:'Diagnóstico: escaneo en vivo',
 revEyebrow:'Lo que Dice el Barrio',revH:'Los vecinos confían en el taller.',
 rev1:'“Me mostraron las piezas viejas y el precio exacto antes de empezar. Ya nadie hace eso.”',
 rev2:'“El aire me dejó de funcionar un viernes en la tarde. El sábado ya estaba tirando frío otra vez.”',
@@ -1353,9 +1505,10 @@ function setLang(l){
   });
   $('#btn-en').classList.toggle('on',l==='en');
   $('#btn-es').classList.toggle('on',l==='es');
-  renderTicker();
+  renderBand();
   renderChips();
   renderEst(false);
+  setCar(carCur,false);
   requestAnimationFrame(placeInd);
   observeCus();
 }
